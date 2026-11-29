@@ -105,8 +105,8 @@ Run it before each push: `scripts/public-check.sh`.
   commands are in [CLAUDE.md](../CLAUDE.md#development-commands).
 - New `.swift` files are picked up by XcodeGen automatically after
   `xcodegen generate`.
-- Assets: the app icon lives in `initiative/Assets.xcassets/AppIcon.appiconset`.
-  The current icon is a placeholder (see the first item in [RELEASE.md](RELEASE.md)).
+- Assets: the app icon lives in `initiative/Assets.xcassets/AppIcon.appiconset`
+  (see the first item in [RELEASE.md](RELEASE.md)).
 - XcodeGen only builds the icon when the asset catalog is listed under the
   target's `sources:`, not `resources:`, and the target sets
   `ASSETCATALOG_COMPILER_APPICON_NAME`. Both are set in `project.yml`.

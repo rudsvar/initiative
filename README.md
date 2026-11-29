@@ -15,8 +15,8 @@ licensed under CC BY 4.0. See [NOTICE](NOTICE).
 
 ## Status
 
-Work in progress. The app is not released yet, and the
-final name is not decided. Building it needs an Apple Developer account.
+In beta, and being prepared for its first public release in the store
+(2026-11-29). The final name is not decided. Building it needs an Apple Developer account.
 
 ## AI use
 

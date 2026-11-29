@@ -4,15 +4,14 @@ The app is in beta: CI uploads every push to `main` for beta testing. This file
 holds what is still open before a public release in the Apple store, and the steps
 for doing it. Setup and CI are in [SETUP.md](SETUP.md).
 
-Status: beta only. Public release is not planned yet.
+Status (2026-11-29): in beta. The first public release is being prepared.
 
 ## Blocking items
 
-- [ ] **Real app icon.** The icon in `initiative/Assets.xcassets/AppIcon.appiconset`
-  is a placeholder (a plain dark-blue square). Replace `AppIcon-1024.png` with an
-  opaque 1024×1024 PNG with no transparency and no pre-rounded corners. The
-  system rounds it. Check it at small sizes, in light and dark modes, and on the
-  home screen.
+- [ ] **App icon check.** Version 1.0 ships with the current icon (a die with speed
+  lines). Check it at small sizes, in light and dark modes, and on the home
+  screen. A hand-made logo can replace it in a later version and does not block
+  the release.
 - [ ] **Final name.** The home-screen name is `Instant Initiative` (set in
   `project.yml`), but a shorter name is wanted. The owner picks it. Then check it
   is free in the store, set `INFOPLIST_KEY_CFBundleDisplayName`, update the store

@@ -2,7 +2,7 @@
 
 ## Overview
 
-**initiative** is a personal iOS application. The scope and feature roadmap are defined here.
+**initiative** is a free iOS application, being prepared for public release. The scope and feature roadmap are defined here.
 
 ## Target Platform & Requirements
 
@@ -989,7 +989,7 @@ enough to hurt.
 
 Only death saves use it today. Player view does not use it: it hides every
 combatant's numbers, party included, because the party does not necessarily share
-their hit points with each other (rudi, 2026-11-17).
+their hit points with each other (decided 2026-11-17).
 
 ### Configuring a duration
 

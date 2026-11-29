@@ -60,8 +60,8 @@ changes, change it here and in the section it points to.
 
 ## Public repo rules (read before any commit)
 
-This repo is meant to be public. Everything committed is public, including
-history, docs, comments and test data. Before every commit and push, check the
+This repo is public, and the app is being prepared for its first store release
+(see `docs/RELEASE.md`). Everything committed is public, including history, docs, comments and test data. Before every commit and push, check the
 change against these rules:
 
 - **Trademarks:** the repo contains no trademark names, in code, docs, names,
@@ -100,7 +100,7 @@ SDK older than iOS 27, so keep that pin on the newest Xcode the image offers.
 
 ## Project overview
 
-**initiative** is a personal iOS app built with SwiftUI, targeting iOS 17+. It's a single-window app with automatic code signing enabled. The home-screen name is **"Instant Initiative"** (`INFOPLIST_KEY_CFBundleDisplayName` in `project.yml`) — the repo, Xcode project, module, scheme, and bundle id all stay `initiative`; only the user-facing name changed.
+**initiative** is a free iOS app built with SwiftUI, targeting iOS 17+. It's a single-window app with automatic code signing enabled. The home-screen name is **"Instant Initiative"** (`INFOPLIST_KEY_CFBundleDisplayName` in `project.yml`) — the repo, Xcode project, module, scheme, and bundle id all stay `initiative`; only the user-facing name changed.
 
 ## Development workflow
 
