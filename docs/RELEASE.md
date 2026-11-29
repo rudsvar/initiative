@@ -12,10 +12,10 @@ Status (2026-11-29): in beta. The first public release is being prepared.
   lines). Check it at small sizes, in light and dark modes, and on the home
   screen. A hand-made logo can replace it in a later version and does not block
   the release.
-- [ ] **Privacy manifest.** Add `PrivacyInfo.xcprivacy`, declaring why the app
-  uses `UserDefaults`.
-- [ ] **Phone only.** Set in `project.yml` (decided 2026-11-29). Run
-  `xcodegen generate` to update the committed project, and check the app on a
+- [x] **Privacy manifest.** `initiative/PrivacyInfo.xcprivacy` declares the use of
+  `UserDefaults`. Recheck it when the app starts using another API that the store
+  asks apps to declare.
+- [ ] **Phone only.** Set in `project.yml` (decided 2026-11-29). Check the app on a
   tablet, where it runs as a phone app. No tablet screenshots are needed.
 - [ ] **Name check.** The name is `Instant Initiative` (decided 2026-11-29). Check
   that the store record carries it, and that the home-screen label reads well

@@ -26,6 +26,9 @@ targets:
         excludes:
           - "**/*Tests.swift"
       - path: initiative/Assets.xcassets
+      # Privacy manifest, required by the store.
+      - path: initiative/PrivacyInfo.xcprivacy
+        buildPhase: resources
       # Bundled reference data (SRD stat blocks). XcodeGen copies JSON into the app.
       - path: initiative/Data
     settings:
