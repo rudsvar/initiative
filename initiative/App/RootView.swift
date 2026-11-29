@@ -94,6 +94,8 @@ struct RootView: View {
             }
             if session.combatants.isEmpty, Self.screenshotArgument == "fight" {
                 session.load(ScreenshotFight.make().makeRecord())
+                // For the layout tests, which try other names.
+                if let name = ProcessInfo.processInfo.environment["SCREENSHOT_NAME"] { session.name = name }
                 path.append(Route.combat)
             }
             #endif

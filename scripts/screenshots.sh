@@ -24,7 +24,7 @@ xcrun simctl uninstall "$udid" xyz.rudsvar.initiative || true
 xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged \
     --batteryLevel 100 --wifiBars 3 --cellularBars 4
 
-TEST_RUNNER_SCREENSHOT_DIR="$out" xcodebuild test -scheme screenshots \
+TEST_RUNNER_SCREENSHOT_DIR="$out" xcodebuild test -scheme screenshots -only-testing:initiativeScreenshots/ScreenshotTests \
     -destination "platform=iOS Simulator,id=$udid" \
     -derivedDataPath build/derived
 

@@ -126,6 +126,16 @@ through a debug build showing a fixed fight (`Debug/ScreenshotFight.swift`), and
 the images go to `build/screenshots`. The normal tests do not run it. Look at
 every image before using it.
 
+The same scheme holds the layout tests (`LayoutTests`), which need a running app,
+such as that a long session name stays clear of the buttons. CI does not run them.
+Run them after a layout change:
+
+```sh
+xcodegen generate
+xcodebuild test -scheme screenshots -only-testing:initiativeScreenshots/LayoutTests \
+    -destination "platform=iOS Simulator,id=<UDID>"
+```
+
 ## Working notes
 
 - Redeploy to a phone after each finished change, with `xcrun devicectl`. The

@@ -24,6 +24,12 @@ struct SelectAllTextField: UIViewRepresentable {
         field.textAlignment = textAlignment
         field.keyboardType = keyboardType
         field.returnKeyType = .done
+        // A long text takes the width it is given instead of the width it wants,
+        // so it can't spread over its neighbours: it shrinks a little, then is
+        // cut off with an ellipsis.
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        field.adjustsFontSizeToFitWidth = true
+        field.minimumFontSize = 13
         field.addTarget(context.coordinator, action: #selector(Coordinator.textChanged), for: .editingChanged)
         return field
     }
