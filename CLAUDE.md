@@ -90,7 +90,8 @@ the hooks once with `git config core.hooksPath .githooks`: `pre-commit` and
 enters history. History here means HEAD, local branches and tags, so a rewrite
 can be pushed over the old history it replaces. The GitHub
 Actions workflow `.github/workflows/public-check.yml` runs the check and the
-test suite on every push and pull request. The check needs the repo secret
+test suite on every branch push and pull request, and before every beta
+upload. The check needs the repo secret
 `BANNED_TERMS` set to the contents of `scripts/banned-terms.local`. Without that
 secret the workflow fails on purpose.
 
@@ -112,9 +113,10 @@ SDK older than iOS 27, so keep that pin on the newest Xcode the image offers.
   in one batch at the end. Put the tests for that change in the same commit
   when they make sense. Run `scripts/public-check.sh` before each commit.
 - **Never push without the owner's go-ahead.** Commit locally when a change is
-  done, then wait. A push to `main` starts a beta build upload, and a push
-  of any kind is outward-facing, so only push when the owner says to, for that
-  specific push.
+  done, then wait. A push of any kind, tags included, is outward-facing, so
+  only push when the owner says to, for that specific push.
+- **Beta uploads are tagged.** A push to `main` only runs the check and tests.
+  A `beta-*` tag uploads a beta build; see "Beta uploads" in `docs/SETUP.md`.
 - **Versioning.** `MARKETING_VERSION` in `project.yml` is `MAJOR.MINOR.PATCH`.
   Beta builds keep the version and differ by build number, which CI sets: it
   stays `1.0.0` until the first store release, and `CHANGELOG.md` collects

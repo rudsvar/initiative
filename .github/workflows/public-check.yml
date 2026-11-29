@@ -1,8 +1,12 @@
 name: Public repo check
 
+# Runs for branch pushes and pull requests. Tags are left to the beta upload,
+# which calls this workflow itself.
 on:
   push:
+    branches: ["**"]
   pull_request:
+  workflow_call:
 
 jobs:
   public-check:

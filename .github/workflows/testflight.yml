@@ -1,18 +1,21 @@
 name: Beta upload
 
-# Uploads a build for beta testing after the public-repo check and test suite pass
-# on main. Skips with a clear message until the upload secrets exist.
+# Uploads a build for beta testing when a beta-* tag is pushed, or when started
+# by hand. Both run the public-repo check and test suite first. Skips with a
+# clear message until the upload secrets exist.
 
 on:
-  workflow_run:
-    workflows: ["Public repo check"]
-    types: [completed]
-    branches: [main]
+  push:
+    tags: ["beta-*"]
   workflow_dispatch:
 
 jobs:
+  check:
+    uses: ./.github/workflows/public-check.yml
+    secrets: inherit
+
   upload:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    needs: check
     runs-on: xcode-27
     # Store uploads need the iOS 27 SDK or later. The xcode-27 image's
     # default Xcode can lag the newest one, so pin it.
@@ -24,8 +27,6 @@ jobs:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Check secrets
         run: |

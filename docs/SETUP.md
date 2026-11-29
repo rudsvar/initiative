@@ -53,15 +53,30 @@ xcodebuild test -scheme initiative -destination "platform=iOS Simulator,id=<UDID
 
 ## Continuous integration
 
-Two workflows run on every push to `main`:
+| Workflow | File | When it runs | What it does |
+| --- | --- | --- | --- |
+| Public repo check | `.github/workflows/public-check.yml` | Every branch push and pull request, and first in every beta upload | Runs `scripts/public-check.sh` and the test suite. |
+| Beta upload | `.github/workflows/testflight.yml` | A `beta-*` tag, or by hand (`workflow_dispatch`) | After the check and tests pass, archives the Release build and uploads it for beta testing. |
 
-| Workflow | File | What it does |
-| --- | --- | --- |
-| Public repo check | `.github/workflows/public-check.yml` | Runs `scripts/public-check.sh`, then the test suite. |
-| Beta upload | `.github/workflows/testflight.yml` | After the check passes on `main`, archives the Release build and uploads it for beta testing. Can also be started by hand (`workflow_dispatch`). |
+### Beta uploads
 
-Pushes in quick succession start one upload each. Batch related commits into one
-push when you can.
+A push to `main` uploads nothing. To send a build to testers, tag a commit that
+is on `main` with the date, and push that tag:
+
+```sh
+git tag beta-2026-11-29
+git push origin beta-2026-11-29
+```
+
+Add `.2`, `.3` and so on for further betas the same day. Use a plain tag with no
+message: the public-repo check does not read tag names or tag messages, and both
+are public. The tag name is only a label; CI sets the build number. The check and
+tests run again for the tag, even if they already passed on `main`.
+
+To upload without a tag, run `gh workflow run testflight.yml`, or use "Run
+workflow" on the site. It runs the same check and tests first.
+
+`v*` tags mark store releases (see [RELEASE.md](RELEASE.md)) and upload nothing.
 
 ### Repository secrets
 

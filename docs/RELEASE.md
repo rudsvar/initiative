@@ -1,8 +1,8 @@
 # Release checklist
 
-The app is in beta: CI uploads every push to `main` for beta testing. This file
-holds what is still open before a public release in the Apple store, and the steps
-for doing it. Setup and CI are in [SETUP.md](SETUP.md).
+The app is in beta: CI uploads a build for each `beta-*` tag (see
+[SETUP.md](SETUP.md#beta-uploads)). This file holds what is still open before a
+public release in the Apple store, and the steps for doing it. Setup and CI are in [SETUP.md](SETUP.md).
 
 Status (2026-11-29): in beta. The first public release is being prepared.
 
@@ -55,7 +55,7 @@ Status (2026-11-29): in beta. The first public release is being prepared.
   CI.
 - [ ] Update `CHANGELOG.md`: move "Unreleased" under the version number, using the
   date of release.
-- [ ] Wait for the beta upload of the release commit to finish, and check it
+- [ ] Tag the release commit for beta, wait for the upload to finish, and check it
   processed without warnings. Then pick that build for the version in the store
   console.
 - [ ] Ask the owner to try the release build from the beta program first, and to
@@ -69,12 +69,12 @@ Status (2026-11-29): in beta. The first public release is being prepared.
 3. Select the processed build. Fill in the review notes, the privacy and age
    answers, and the support and privacy URLs.
 4. Submit for review. Review can take a day or more. A rejection is returned with
-   a reason; fix it, upload a new build by pushing to `main`, and resubmit.
+   a reason; fix it, upload a new build with a new beta tag, and resubmit.
 5. After approval, choose the release date (manual or automatic), then release.
 
 ## After release
 
 - Tag the release commit (`git tag v<version> <sha>`, then push the tag).
-- Keep beta uploads going for the next version on `main`, but set the next
+- Keep tagging betas for the next version, but set the next
   `MARKETING_VERSION` only when that version starts.
 - Review this file and fix any step that did not match what happened.
