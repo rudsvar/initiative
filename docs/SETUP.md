@@ -118,6 +118,14 @@ for the beta program and "store" for the Apple store).
 
 Run it before each push: `scripts/public-check.sh`.
 
+## Store screenshots
+
+`scripts/screenshots.sh <simulator-udid>` takes them on a Mac, using a simulator
+with a 6.9-inch screen. A UI test (`ScreenshotTests`, scheme `screenshots`) taps
+through a debug build showing a fixed fight (`Debug/ScreenshotFight.swift`), and
+the images go to `build/screenshots`. The normal tests do not run it. Look at
+every image before using it.
+
 ## Working notes
 
 - Redeploy to a phone after each finished change, with `xcrun devicectl`. The

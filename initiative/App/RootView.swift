@@ -25,12 +25,19 @@ struct RootView: View {
     }
 
     #if DEBUG
-    /// The scenario named after `-scenario`, if the app was launched with one.
-    private static var scenarioArgument: String? {
+    /// The value after `name` on the command line, if the app was launched with it.
+    private static func argument(_ name: String) -> String? {
         let args = ProcessInfo.processInfo.arguments
-        guard let i = args.firstIndex(of: "-scenario"), args.indices.contains(i + 1) else { return nil }
+        guard let i = args.firstIndex(of: name), args.indices.contains(i + 1) else { return nil }
         return args[i + 1]
     }
+
+    /// The scenario named after `-scenario`.
+    private static var scenarioArgument: String? { argument("-scenario") }
+
+    /// Set while the store screenshots are taken: `fight` opens their combat,
+    /// `menu` starts at the main menu. Either leaves the test characters out.
+    private static var screenshotArgument: String? { argument("-screenshot") }
     #endif
 
     @State private var themeController = ThemeController.shared
@@ -85,6 +92,10 @@ struct RootView: View {
                 session.load(make().makeRecord())
                 path.append(Route.combat)
             }
+            if session.combatants.isEmpty, Self.screenshotArgument == "fight" {
+                session.load(ScreenshotFight.make().makeRecord())
+                path.append(Route.combat)
+            }
             #endif
             // One-time clean-up before the creature list is rebuilt: the owner's
             // own creatures and characters are removed, so the new built-in set
@@ -94,7 +105,9 @@ struct RootView: View {
             presetStore.removeUserCreatures(once: "removedUserCreaturesV2")
             presetStore.installDefaults()
             #if DEBUG
-            presetStore.installTestCharacters()
+            if Self.screenshotArgument == nil {
+                presetStore.installTestCharacters()
+            }
             #endif
             encounterStore.installDefaults()
         }

@@ -75,7 +75,29 @@ targets:
       CODE_SIGNING_REQUIRED: "NO"
       GENERATE_INFOPLIST_FILE: YES
 
+  # Takes the store screenshots (scripts/screenshots.sh). It has its own scheme,
+  # so the normal tests and the release build leave it out.
+  initiativeScreenshots:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ScreenshotTests
+    dependencies:
+      - target: initiative
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      TARGETED_DEVICE_FAMILY: "1"
+
 schemes:
+  screenshots:
+    build:
+      targets:
+        initiative: all
+        initiativeScreenshots: [test]
+    test:
+      targets:
+        - initiativeScreenshots
+      config: Debug
   initiative:
     build:
       targets:
