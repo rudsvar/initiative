@@ -340,6 +340,9 @@ common types: protanopia and deuteranopia (red-green) and tritanopia (blue-yello
   needed for any palette change.
 - **Keep the status colours apart by lightness as well as hue**, so they still
   separate in greyscale and under low vision.
+- **Status effects, in every theme:** no condition colour is green or the theme's
+  good colour, damage over time is warm (rose through orange), and every chip
+  keeps a contrast of at least 3:1. `ThemePaletteTests` checks all of this.
 - **Colour-blind themes** are `colorblindDark` and `colorblindLight`. They use the
   same status roles as the others, with the Okabe-Ito pairs above.
 

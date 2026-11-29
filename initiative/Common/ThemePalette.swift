@@ -108,20 +108,20 @@ extension ThemePalette {
 
         textPrimary: Color(red: 0.96, green: 0.96, blue: 0.96),
         textSecondary: Color(red: 0.78, green: 0.78, blue: 0.80),
-        textTertiary: Color(red: 0.58, green: 0.58, blue: 0.60),
+        textTertiary: Color(red: 0.59, green: 0.59, blue: 0.61),
         placeholderText: Color(red: 0.66, green: 0.66, blue: 0.68),
 
         statusGood: Color(red: 0.34, green: 0.71, blue: 0.91),
         statusWarn: Color(red: 0.94, green: 0.89, blue: 0.26),
         statusBad: Color(red: 0.90, green: 0.50, blue: 0.20),
         statusNeutral: Color(red: 0.55, green: 0.55, blue: 0.57),
-        statusInfo: Color(red: 0.00, green: 0.62, blue: 0.45),
+        statusInfo: Color(red: 0.11, green: 0.66, blue: 0.51),
 
-        conditionSensory: Color(red: 0.34, green: 0.71, blue: 0.91),
-        conditionMental: Color(red: 0.80, green: 0.48, blue: 0.65),
+        conditionSensory: Color(red: 0.62, green: 0.68, blue: 0.80),
+        conditionMental: Color(red: 0.83, green: 0.52, blue: 0.69),
         conditionRestraint: Color(red: 0.90, green: 0.62, blue: 0.00),
         conditionDisabling: Color(red: 0.30, green: 0.75, blue: 0.60),
-        conditionOngoing: Color(red: 0.60, green: 0.60, blue: 0.62),
+        conditionOngoing: Color(red: 0.93, green: 0.42, blue: 0.26),
 
         colorScheme: .dark
     )
@@ -142,16 +142,16 @@ extension ThemePalette {
         placeholderText: Color(red: 0.50, green: 0.50, blue: 0.50),
 
         statusGood: Color(red: 0.00, green: 0.45, blue: 0.70),
-        statusWarn: Color(red: 0.62, green: 0.52, blue: 0.00),
-        statusBad: Color(red: 0.84, green: 0.37, blue: 0.00),
+        statusWarn: Color(red: 0.56, green: 0.47, blue: 0.00),
+        statusBad: Color(red: 0.78, green: 0.34, blue: 0.00),
         statusNeutral: Color(red: 0.50, green: 0.50, blue: 0.50),
         statusInfo: Color(red: 0.00, green: 0.48, blue: 0.36),
 
-        conditionSensory: Color(red: 0.00, green: 0.45, blue: 0.70),
+        conditionSensory: Color(red: 0.28, green: 0.34, blue: 0.50),
         conditionMental: Color(red: 0.66, green: 0.30, blue: 0.50),
-        conditionRestraint: Color(red: 0.80, green: 0.50, blue: 0.00),
+        conditionRestraint: Color(red: 0.58, green: 0.40, blue: 0.00),
         conditionDisabling: Color(red: 0.00, green: 0.48, blue: 0.36),
-        conditionOngoing: Color(red: 0.30, green: 0.30, blue: 0.32),
+        conditionOngoing: Color(red: 0.70, green: 0.22, blue: 0.00),
 
         colorScheme: .light
     )
@@ -241,7 +241,7 @@ extension ThemePalette {
 
         textPrimary: Color(red: 0.95, green: 0.92, blue: 0.86),
         textSecondary: Color(red: 0.76, green: 0.68, blue: 0.58),
-        textTertiary: Color(red: 0.56, green: 0.48, blue: 0.41),
+        textTertiary: Color(red: 0.59, green: 0.52, blue: 0.46),
         placeholderText: Color(red: 0.66, green: 0.57, blue: 0.48),
 
         statusGood: Color(red: 0.56, green: 0.68, blue: 0.38),
@@ -250,7 +250,7 @@ extension ThemePalette {
         // the accent itself — a "Wounded" band in the row next to the
         // current-turn numeral was reading as a second current turn.
         statusWarn: Color(red: 0.89, green: 0.45, blue: 0.15),
-        statusBad: Color(red: 0.78, green: 0.32, blue: 0.26),
+        statusBad: Color(red: 0.81, green: 0.41, blue: 0.36),
         statusNeutral: Color(red: 0.55, green: 0.50, blue: 0.46),
         statusInfo: Color(red: 0.42, green: 0.56, blue: 0.62),
 
@@ -258,7 +258,7 @@ extension ThemePalette {
         conditionMental: Color(red: 0.66, green: 0.50, blue: 0.74),
         conditionRestraint: Color(red: 0.68, green: 0.52, blue: 0.38),
         conditionDisabling: Color(red: 0.38, green: 0.66, blue: 0.62),
-        conditionOngoing: Color(red: 0.80, green: 0.36, blue: 0.22),
+        conditionOngoing: Color(red: 0.92, green: 0.40, blue: 0.28),
 
         colorScheme: .dark
     )
@@ -268,8 +268,7 @@ extension ThemePalette {
     /// than a screen one, which is what lets it carry the serif without reading
     /// as "fantasy app". Red is a rarer accent than gold and already means
     /// urgency, which is exactly what a current-turn marker is — so here
-    /// `conditionOngoing` moves to a cold acid green rather than staying warm,
-    /// to keep red meaning one thing only.
+    /// `conditionOngoing` is an amber orange, warm but clear of the red.
     static let inkAndCinnabar = ThemePalette(
         background: Color(red: 0.075, green: 0.077, blue: 0.082),
         backgroundLift: Color(red: 0.105, green: 0.108, blue: 0.116),
@@ -289,17 +288,17 @@ extension ThemePalette {
         statusWarn: Color(red: 0.88, green: 0.68, blue: 0.30),
         // Magenta rather than red: "critical" must not read as the accent, and
         // when the accent *is* red it has to go a long way to get clear of it.
-        statusBad: Color(red: 0.80, green: 0.24, blue: 0.56),
+        statusBad: Color(red: 0.82, green: 0.31, blue: 0.60),
         statusNeutral: Color(red: 0.52, green: 0.53, blue: 0.56),
         statusInfo: Color(red: 0.44, green: 0.60, blue: 0.72),
 
         conditionSensory: Color(red: 0.48, green: 0.58, blue: 0.66),
         conditionMental: Color(red: 0.62, green: 0.48, blue: 0.78),
         // Clay rather than the bronze the warm palettes use: bronze and this
-        // palette's acid-green "ongoing" are near-neighbours in RGB.
+        // palette's amber "ongoing" are near-neighbours in RGB.
         conditionRestraint: Color(red: 0.72, green: 0.50, blue: 0.46),
         conditionDisabling: Color(red: 0.34, green: 0.66, blue: 0.64),
-        conditionOngoing: Color(red: 0.66, green: 0.74, blue: 0.32),
+        conditionOngoing: Color(red: 0.95, green: 0.55, blue: 0.18),
 
         colorScheme: .dark
     )
@@ -319,13 +318,13 @@ extension ThemePalette {
 
         textPrimary: Color(red: 0.91, green: 0.925, blue: 0.94),
         textSecondary: Color(red: 0.68, green: 0.71, blue: 0.745),
-        textTertiary: Color(red: 0.48, green: 0.51, blue: 0.55),
+        textTertiary: Color(red: 0.53, green: 0.56, blue: 0.59),
         placeholderText: Color(red: 0.56, green: 0.59, blue: 0.63),
 
         statusGood: Color(red: 0.48, green: 0.70, blue: 0.52),
         // Pushed toward orange: plain amber sits right on top of brass.
         statusWarn: Color(red: 0.90, green: 0.48, blue: 0.20),
-        statusBad: Color(red: 0.82, green: 0.34, blue: 0.32),
+        statusBad: Color(red: 0.84, green: 0.41, blue: 0.40),
         statusNeutral: Color(red: 0.54, green: 0.57, blue: 0.60),
         statusInfo: Color(red: 0.44, green: 0.62, blue: 0.74),
 
@@ -333,9 +332,9 @@ extension ThemePalette {
         conditionMental: Color(red: 0.64, green: 0.50, blue: 0.80),
         // Dusty clay rather than the bronze the other dark palettes use —
         // bronze is indistinguishable from this palette's brass accent.
-        conditionRestraint: Color(red: 0.68, green: 0.46, blue: 0.50),
+        conditionRestraint: Color(red: 0.78, green: 0.54, blue: 0.58),
         conditionDisabling: Color(red: 0.36, green: 0.64, blue: 0.62),
-        conditionOngoing: Color(red: 0.84, green: 0.34, blue: 0.26),
+        conditionOngoing: Color(red: 0.93, green: 0.43, blue: 0.33),
 
         colorScheme: .dark
     )
@@ -362,7 +361,7 @@ extension ThemePalette {
 
         statusGood: Color(red: 0.56, green: 0.72, blue: 0.36),
         statusWarn: Color(red: 0.90, green: 0.62, blue: 0.24),
-        statusBad: Color(red: 0.86, green: 0.32, blue: 0.30),
+        statusBad: Color(red: 0.87, green: 0.36, blue: 0.34),
         statusNeutral: Color(red: 0.53, green: 0.56, blue: 0.55),
         statusInfo: Color(red: 0.44, green: 0.60, blue: 0.80),
 
@@ -403,7 +402,7 @@ extension ThemePalette {
         conditionSensory: Color(red: 0.60, green: 0.66, blue: 0.78),
         conditionMental: Color(red: 0.66, green: 0.50, blue: 0.90),
         conditionRestraint: Color(red: 0.76, green: 0.58, blue: 0.42),
-        conditionDisabling: Color(red: 0.52, green: 0.84, blue: 0.52),
+        conditionDisabling: Color(red: 0.90, green: 0.48, blue: 0.74),
         conditionOngoing: Color(red: 0.92, green: 0.50, blue: 0.34),
 
         colorScheme: .dark
@@ -510,7 +509,7 @@ extension ThemePalette {
         // Darkened across the board: a status color has to hold its own against
         // paper, where the mid-tones that work on black wash out completely.
         statusGood: Color(red: 0.24, green: 0.45, blue: 0.22),
-        statusWarn: Color(red: 0.66, green: 0.50, blue: 0.06),
+        statusWarn: Color(red: 0.60, green: 0.45, blue: 0.06),
         statusBad: Color(red: 0.78, green: 0.33, blue: 0.08),
         statusNeutral: Color(red: 0.45, green: 0.42, blue: 0.38),
         statusInfo: Color(red: 0.22, green: 0.40, blue: 0.52),
@@ -519,7 +518,7 @@ extension ThemePalette {
         conditionMental: Color(red: 0.44, green: 0.26, blue: 0.58),
         conditionRestraint: Color(red: 0.46, green: 0.36, blue: 0.14),
         conditionDisabling: Color(red: 0.10, green: 0.42, blue: 0.40),
-        conditionOngoing: Color(red: 0.36, green: 0.48, blue: 0.06),
+        conditionOngoing: Color(red: 0.70, green: 0.28, blue: 0.04),
 
         colorScheme: .light
     )
@@ -556,7 +555,7 @@ extension ThemePalette {
         conditionRestraint: Color(red: 0.50, green: 0.34, blue: 0.12),
         // Magenta rather than the usual teal: teal *is* the accent here.
         conditionDisabling: Color(red: 0.58, green: 0.20, blue: 0.42),
-        conditionOngoing: Color(red: 0.38, green: 0.44, blue: 0.08),
+        conditionOngoing: Color(red: 0.70, green: 0.24, blue: 0.08),
 
         colorScheme: .light
     )

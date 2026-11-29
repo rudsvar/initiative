@@ -158,6 +158,78 @@ final class ThemePaletteTests: XCTestCase {
         }
     }
 
+    // MARK: - What a condition colour says
+
+    /// Green reads as "good". A status effect is something wrong with someone, so
+    /// no theme may colour one green, from yellow-green to emerald.
+    func testNoConditionColorIsGreen() {
+        for (name, palette) in allPalettes {
+            for (category, color) in palette.conditionColors {
+                let (hue, saturation) = color.hueAndSaturation
+                XCTAssertFalse(saturation > 0.2 && (65...155).contains(hue),
+                               "\(name): \(category) is green (hue \(Int(hue)))")
+            }
+        }
+    }
+
+    /// Burning, poison and bleeding hurt: a warm colour, rose through orange.
+    func testDamageOverTimeIsWarmInEveryTheme() {
+        for (name, palette) in allPalettes {
+            let (hue, saturation) = palette.conditionOngoing.hueAndSaturation
+            XCTAssertTrue(hue >= 330 || hue <= 40, "\(name): ongoing is not warm (hue \(Int(hue)))")
+            XCTAssertGreaterThan(saturation, 0.4, "\(name): ongoing reads as grey")
+        }
+    }
+
+    /// A condition must not wear the colour that means "good".
+    func testNoConditionColorIsTheGoodColor() {
+        for (name, palette) in allPalettes {
+            for (category, color) in palette.conditionColors {
+                XCTAssertGreaterThan(color.distance(to: palette.statusGood), 0.2,
+                                     "\(name): \(category) looks like the good colour")
+            }
+        }
+    }
+
+    /// A chip's label sits on a faint fill of its own colour, over a row that is
+    /// `surface`, or `surfaceRaised` on the current turn.
+    func testConditionChipsAreReadable() {
+        for (name, palette) in allPalettes {
+            for (category, color) in palette.conditionColors {
+                for (surfaceName, surface) in [("surface", palette.surface), ("surfaceRaised", palette.surfaceRaised)] {
+                    assertContrast(color, on: color.mixed(0.13, over: surface), atLeast: 3.0,
+                                   "\(name): \(category) chip on \(surfaceName)")
+                }
+            }
+        }
+    }
+
+    /// The other chips on a combatant: Dying, Stabilised and Concentrating use
+    /// status colours, a cooldown the quiet text colour.
+    func testStatusAndCooldownChipsAreReadable() {
+        for (name, palette) in allPalettes {
+            for (chip, color) in [("dying", palette.statusBad), ("stabilised", palette.statusWarn),
+                                  ("concentrating", palette.statusInfo), ("cooldown", palette.textTertiary)] {
+                for (surfaceName, surface) in [("surface", palette.surface), ("surfaceRaised", palette.surfaceRaised)] {
+                    assertContrast(color, on: color.mixed(0.13, over: surface), atLeast: 3.0,
+                                   "\(name): \(chip) chip on \(surfaceName)")
+                }
+            }
+        }
+    }
+
+    /// The colour-blind themes use the Okabe-Ito status roles, pinned here: good is
+    /// blue, bad is vermillion, warning is yellow, info is bluish green. A later edit
+    /// to a shared colour must not silently change these.
+    func testColorBlindThemesKeepTheirOkabeItoStatusRoles() {
+        let dark = ThemePalette.colorblindDark
+        let light = ThemePalette.colorblindLight
+        XCTAssertNotEqual(dark.statusGood, dark.statusBad)
+        XCTAssertNotEqual(light.statusGood, light.statusBad)
+        XCTAssertNotEqual(dark.statusGood, ThemePalette.tavernCandlelight.statusGood, "colour-blind dark must not reuse another theme's good colour")
+        XCTAssertNotEqual(light.statusBad, ThemePalette.parchment.statusBad, "colour-blind light must not reuse another theme's bad colour")
+    }
+
     // MARK: - Catalogue
 
     func testEveryThemeHasADistinctNameAndATagline() {
@@ -233,6 +305,22 @@ extension Color {
         return (max(a, b) + 0.05) / (min(a, b) + 0.05)
     }
 
+    /// Hue in degrees and HSB saturation.
+    var hueAndSaturation: (hue: Double, saturation: Double) {
+        var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(self).getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+        return (Double(h) * 360, Double(s))
+    }
+
+    /// This colour at `opacity` over `base`.
+    func mixed(_ opacity: Double, over base: Color) -> Color {
+        let (r, g, b) = rgbComponents
+        let (br, bg, bb) = base.rgbComponents
+        return Color(red: r * opacity + br * (1 - opacity),
+                     green: g * opacity + bg * (1 - opacity),
+                     blue: b * opacity + bb * (1 - opacity))
+    }
+
     /// Manhattan distance in RGB — a crude "are these the same color" check.
     func distance(to other: Color) -> Double {
         let (r1, g1, b1) = rgbComponents
@@ -240,15 +328,4 @@ extension Color {
         return abs(r1 - r2) + abs(g1 - g2) + abs(b1 - b2)
     }
 
-    /// The colour-blind themes use the Okabe-Ito status roles, pinned here: good is
-    /// blue, bad is vermillion, warning is yellow, info is bluish green. A later edit
-    /// to a shared colour must not silently change these.
-    func testColorBlindThemesKeepTheirOkabeItoStatusRoles() {
-        let dark = ThemePalette.colorblindDark
-        let light = ThemePalette.colorblindLight
-        XCTAssertNotEqual(dark.statusGood, dark.statusBad)
-        XCTAssertNotEqual(light.statusGood, light.statusBad)
-        XCTAssertNotEqual(dark.statusGood, ThemePalette.tavernCandlelight.statusGood, "colour-blind dark must not reuse another theme's good colour")
-        XCTAssertNotEqual(light.statusBad, ThemePalette.parchment.statusBad, "colour-blind light must not reuse another theme's bad colour")
-    }
 }

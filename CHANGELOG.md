@@ -4,6 +4,12 @@ All notable changes to this project are documented here, newest first.
 
 ## [Unreleased]
 
+### Fixed
+
+- A long session name no longer runs into the combat screen's top buttons.
+- Status effects are never green, and burning, poison and bleeding are a warm
+  colour in every theme. Chips that were hard to read are clearer.
+
 ### Fixed — combat rules found by playing out fights
 
 - Adding a combatant mid-fight no longer takes the turn from whoever has it. Before the first turn has moved, the top of the order still goes first.
