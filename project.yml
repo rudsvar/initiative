@@ -31,6 +31,9 @@ targets:
     settings:
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       PRODUCT_NAME: initiative
+      # Phone only for 1.0: the tablet layout is not designed. Tablets run the
+      # phone app. Adding tablet support later is possible; removing it is not.
+      TARGETED_DEVICE_FAMILY: "1"
       # The version users see. Stays 1.0.0 through the beta; see "Versioning" in
       # CLAUDE.md. Build numbers are set per upload by CI.
       MARKETING_VERSION: "1.0.0"

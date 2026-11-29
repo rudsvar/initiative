@@ -7,12 +7,8 @@
 ## Target Platform & Requirements
 
 - **Platform**: iOS 17+
-- **Device**: phone (primary), tablet also supported — the build is universal
-  (`UIDeviceFamily` includes both; no `TARGETED_DEVICE_FAMILY` restriction in
-  `project.yml`) and layouts use adaptive containers (`List`, `Form`,
-  `GeometryReader`-based centering), but tablet-specific layout (split view,
-  larger-screen affordances) hasn't been deliberately designed for — it just
-  runs, unverified for tablet-optimized UX
+- **Device**: phone only (`TARGETED_DEVICE_FAMILY` is `1` in `project.yml`).
+  Tablets run the phone app. A tablet layout has not been designed.
 - **Permissions**: none. No `NS*UsageDescription` keys, no entitlements, no
   camera/location/photos/network access — verified by inspecting the built
   `Info.plist`. All storage is local (`SessionStore`'s JSON files + UserDefaults),
