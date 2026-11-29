@@ -20,15 +20,10 @@ In beta, and being prepared for its first public release in the store
 
 ## AI use
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/0rwx-AI-X-dark.png">
-  <img src="assets/0rwx-AI-X-light.png" alt="0rwx AI-X logo" width="100">
-</picture>
+[![AI:X EXECUTE](https://img.shields.io/badge/AI-EXECUTE-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
 
 Most of the code was written with an AI coding assistant. The project is
-labelled **AI MADE (X)** in the [0rwx framework](https://0rwx.com/). The logo is
-CC0 (public domain) from
-[NamtaoProductions/0rwx.com](https://github.com/NamtaoProductions/0rwx.com/).
+labelled **AI:X** in the [0rwx framework](https://0rwx.com/).
 
 ## Build
 
