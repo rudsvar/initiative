@@ -17,10 +17,9 @@ Status (2026-11-29): in beta. The first public release is being prepared.
 - [ ] **Phone only.** Set in `project.yml` (decided 2026-11-29). Run
   `xcodegen generate` to update the committed project, and check the app on a
   tablet, where it runs as a phone app. No tablet screenshots are needed.
-- [ ] **Final name.** The home-screen name is `Instant Initiative` (set in
-  `project.yml`), but a shorter name is wanted. The owner picks it. Then check it
-  is free in the store, set `INFOPLIST_KEY_CFBundleDisplayName`, update the store
-  listing name, and update the name in `README.md` and `CLAUDE.md`.
+- [ ] **Name check.** The name is `Instant Initiative` (decided 2026-11-29). Check
+  that the store record carries it, and that the home-screen label reads well
+  after a fresh install.
 - [ ] **Store listing text**, written in the owner's voice and checked against the
   rules in `CLAUDE.md` (no trademark names):
   - Name (up to 30 characters) and subtitle (up to 30 characters).
