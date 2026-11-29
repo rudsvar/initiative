@@ -2,7 +2,7 @@ import XCTest
 import SwiftUI
 @testable import initiative
 
-/// An effect's icon and colour come from one rule, used by the roster chip, the
+/// An effect's icon and color come from one rule, used by the roster chip, the
 /// effect row and the cooldown chip alike.
 final class EffectAppearanceTests: XCTestCase {
 
@@ -17,7 +17,7 @@ final class EffectAppearanceTests: XCTestCase {
     }
 
     /// The accent marks the current turn and nothing else on the roster.
-    func testNoEffectIsAccentColoured() {
+    func testNoEffectIsAccentColored() {
         let effects = [
             Effect(name: "Hexed", durationType: .untilRemoved),
             Effect(name: "Recharging", durationType: .untilRemoved, kind: .cooldown),

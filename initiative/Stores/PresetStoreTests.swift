@@ -37,7 +37,7 @@ final class PresetStoreTests: XCTestCase {
 
     /// Fixtures here deliberately use a name that isn't in the built-in roster:
     /// upsert refuses to modify a built-in (see the read-only tests below), so a
-    /// test of generic upsert behaviour named "Wolf" would be testing that
+    /// test of generic upsert behavior named "Wolf" would be testing that
     /// instead.
     func testUpsertUpdatesExistingPresetCaseInsensitively() {
         store.upsert(name: "Bog Hulk", maxHP: 7)

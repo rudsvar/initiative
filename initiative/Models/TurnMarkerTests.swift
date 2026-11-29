@@ -3,7 +3,7 @@ import XCTest
 
 /// The roster's current-turn marker. While a prompt is open the marker shows whose
 /// prompt it is: the combatant whose turn is about to start when one of the
-/// prompts is theirs, otherwise the one whose turn is ending. Cancelling the
+/// prompts is theirs, otherwise the one whose turn is ending. Canceling the
 /// prompt leaves the turn, and so the marker, where it was.
 final class TurnMarkerTests: XCTestCase {
 
@@ -33,9 +33,9 @@ final class TurnMarkerTests: XCTestCase {
         XCTAssertEqual(session.highlightedCombatantID(awaiting: session.pendingTurnPrompts()), id(session, "Wren"))
     }
 
-    /// Cancelling is not a turn change: once the prompt is closed the marker is
+    /// Canceling is not a turn change: once the prompt is closed the marker is
     /// back on the combatant whose turn it still is.
-    func testCancellingThePromptLeavesTheMarkerWhereItWas() {
+    func testCancelingThePromptLeavesTheMarkerWhereItWas() {
         let session = session()
         session.combatants[1].deathSaves = DeathSaves()
         XCTAssertEqual(session.highlightedCombatantID(awaiting: []), id(session, "Alpha"))

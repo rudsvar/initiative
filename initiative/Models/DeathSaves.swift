@@ -5,7 +5,7 @@ import Foundation
 /// The tally lives on the Dying effect (`Effect.deathSaves`), so a dying combatant
 /// shows as an effect like any other: a chip, and a roll at the start of its turn.
 /// Both outcomes count here, which is why the tally is not a `DurationType`: you
-/// can fail twice and be healed, or succeed three times and stabilise.
+/// can fail twice and be healed, or succeed three times and stabilize.
 ///
 /// The app never rolls and never decides — the DM reports each roll's outcome
 /// with one tap. Three of either ends it.

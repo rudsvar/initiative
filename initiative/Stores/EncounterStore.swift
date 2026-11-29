@@ -66,7 +66,7 @@ class EncounterStore {
     }
 
     /// Saves an editable copy of an encounter under a fresh name, and returns it.
-    /// The only route from a built-in encounter to a customised one.
+    /// The only route from a built-in encounter to a customized one.
     /// `name` is the one the owner chose; the caller checks it with `CloneName.isValid`.
     @discardableResult
     func clone(_ encounter: Encounter, named name: String) -> Encounter {

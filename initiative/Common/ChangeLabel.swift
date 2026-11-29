@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A change in a value, shown as the bold number in red (down) or green (up). No
-/// arrow and no sign: the colour carries the direction, and the number is the size.
+/// arrow and no sign: the color carries the direction, and the number is the size.
 struct ChangeLabel: View {
     let change: Int
 

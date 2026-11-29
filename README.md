@@ -23,7 +23,7 @@ In beta, and being prepared for its first public release in the store
 [![AI:X EXECUTE](https://img.shields.io/badge/AI-EXECUTE-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
 
 Most of the code was written with an AI coding assistant. The project is
-labelled **AI:X** in the [0rwx framework](https://0rwx.com/).
+labeled **AI:X** in the [0rwx framework](https://0rwx.com/).
 
 ## Build
 
@@ -39,6 +39,6 @@ The `.xcodeproj` is generated from `project.yml`; edit that file, not the projec
 Signing, CI secrets and the beta upload are described in [docs/SETUP.md](docs/SETUP.md).
 The open items before a public release are in [docs/RELEASE.md](docs/RELEASE.md).
 
-## Licence
+## License
 
 MIT. See [LICENSE](LICENSE).

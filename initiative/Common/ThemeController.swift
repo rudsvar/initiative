@@ -39,7 +39,7 @@ final class ThemeController {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        // An unrecognised stored value (a theme removed in a later version)
+        // An unrecognized stored value (a theme removed in a later version)
         // falls back rather than failing: a stale preference must never be able
         // to stop the app from drawing.
         let stored = defaults.string(forKey: Self.storageKey)

@@ -25,7 +25,7 @@ struct SelectAllTextField: UIViewRepresentable {
         field.keyboardType = keyboardType
         field.returnKeyType = .done
         // A long text takes the width it is given instead of the width it wants,
-        // so it can't spread over its neighbours: it shrinks a little, then is
+        // so it can't spread over its neighbors: it shrinks a little, then is
         // cut off with an ellipsis.
         field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         field.adjustsFontSizeToFitWidth = true

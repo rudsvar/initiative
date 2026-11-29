@@ -3,7 +3,7 @@ import Foundation
 /// What an effect *is*, which decides only how it's worded and weighted — never
 /// how it behaves. A condition is something wrong with you; a cooldown is
 /// something you can't do yet. They expire identically, but "Breath Weapon"
-/// shouldn't shout in the same colour as "Burning", so cooldown chips take the
+/// shouldn't shout in the same color as "Burning", so cooldown chips take the
 /// quiet treatment the reaction marker already uses.
 enum EffectKind: String, Codable {
     case condition

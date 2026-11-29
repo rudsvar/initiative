@@ -62,9 +62,9 @@ final class DeathSaveTests: XCTestCase {
         XCTAssertFalse(combatant(session, "Wren").isDying)
     }
 
-    /// Stabilised is a real third state: at 0 HP, not rolling, and explicitly not
-    /// dead. It has to be distinguishable from both neighbours.
-    func testThreeSuccessesStabilises() {
+    /// Stabilized is a real third state: at 0 HP, not rolling, and explicitly not
+    /// dead. It has to be distinguishable from both neighbors.
+    func testThreeSuccessesStabilizes() {
         let (session, wren) = session()
         session.applyDamage(to: wren, amount: 10)
 
@@ -73,13 +73,13 @@ final class DeathSaveTests: XCTestCase {
         }
 
         let wrenNow = combatant(session, "Wren")
-        XCTAssertTrue(wrenNow.isStabilised)
+        XCTAssertTrue(wrenNow.isStabilized)
         XCTAssertFalse(wrenNow.isDead)
         XCTAssertFalse(wrenNow.isDying)
         XCTAssertEqual(wrenNow.currentHP, 0)
     }
 
-    /// Once the tally is resolved the Dying chip goes: a stabilised character shows
+    /// Once the tally is resolved the Dying chip goes: a stabilized character shows
     /// the bandage beside the name instead, and a dead one shows neither.
     func testResolvedTallyHidesTheDyingChip() {
         let (session, wren) = session()
@@ -221,7 +221,7 @@ final class DeathSaveTests: XCTestCase {
         XCTAssertEqual(prompts.first?.subject, .deathSave)
     }
 
-    func testNoPromptOnceStabilised() {
+    func testNoPromptOnceStabilized() {
         let (session, wren) = session()
         session.applyDamage(to: wren, amount: 10)
         for _ in 0..<3 { answerDeathSave(session, success: true) }

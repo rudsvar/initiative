@@ -4,7 +4,7 @@ import XCTest
 /// Theme selection is a preference the user sets once and expects to stick, so
 /// what's worth testing is the persistence edges rather than the colors: what
 /// happens on a fresh install, across launches, and when the stored value is
-/// something this build doesn't recognise.
+/// something this build doesn't recognize.
 ///
 /// Each test gets its own `UserDefaults` suite so nothing here can disturb the
 /// real preference on a device the tests run against.
@@ -50,7 +50,7 @@ final class ThemeControllerTests: XCTestCase {
     /// A theme removed in a later version leaves an unreadable value behind. That
     /// must degrade to the default, never to a crash or a blank screen — the
     /// preference is not important enough to be able to stop the app drawing.
-    func testUnrecognisedStoredThemeFallsBackToTheDefault() {
+    func testUnrecognizedStoredThemeFallsBackToTheDefault() {
         defaults.set("crimsonAndChrome", forKey: ThemeController.storageKey)
 
         let controller = ThemeController(defaults: defaults)

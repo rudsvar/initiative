@@ -209,7 +209,7 @@ private struct EditEncounterView: View {
                 }
                 // Row background goes on each Section, never on the Form:
                 // attached to the Form it is silently ignored, which is why
-                // every one of these was rendering system grey in all nine themes.
+                // every one of these was rendering system gray in all nine themes.
                 .scrollContentBackground(.hidden)
                 .sharedStatColumns()
                 // Read-only on the fields, not `.disabled` on the screen: a disabled

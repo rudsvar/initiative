@@ -25,7 +25,7 @@ struct StandardCondition: Identifiable {
 
 /// What a condition *does to you*, which is also what its color encodes.
 ///
-/// Colour here is information, not decoration. Every condition used to carry its
+/// Color here is information, not decoration. Every condition used to carry its
 /// own hue picked to suit the word ("Poisoned" green, "Charmed" pink, "Stunned"
 /// yellow…), which meant a row of four chips showed four unrelated saturated
 /// colors and none of them told you anything you couldn't already read off the
@@ -120,7 +120,7 @@ extension Effect {
 
     /// Never the accent, which marks the current turn. A cooldown is something
     /// you can't do yet rather than something wrong with you, so it is quiet; a
-    /// custom effect is quiet too, as it has no category to colour it.
+    /// custom effect is quiet too, as it has no category to color it.
     var tint: Color {
         if deathSaves != nil { return Theme.statusBad }
         switch kind {

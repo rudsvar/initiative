@@ -92,9 +92,9 @@ struct ThemePalette: Equatable {
 ///
 /// Order matters: this is the order the picker lists them in, dark themes first,
 /// so `allCases` is the running order and not an arbitrary one.
-/// Two themes for colour-blind use. Good is blue, bad is orange, warning is yellow,
+/// Two themes for color-blind use. Good is blue, bad is orange, warning is yellow,
 /// and info is teal, so no status pair depends on telling red from green. Each
-/// status colour stays clear of the accent.
+/// status color stays clear of the accent.
 extension ThemePalette {
     static let colorblindDark = ThemePalette(
         background: Color(red: 0.10, green: 0.10, blue: 0.11),
@@ -183,8 +183,8 @@ enum ThemeIdentifier: String, CaseIterable, Identifiable, Codable {
         case .highContrast: return "High Contrast"
         case .parchment: return "Parchment"
         case .vellum: return "Vellum"
-        case .colorblindDark: return "Colour-blind Dark"
-        case .colorblindLight: return "Colour-blind Light"
+        case .colorblindDark: return "Color-blind Dark"
+        case .colorblindLight: return "Color-blind Light"
         }
     }
 
@@ -193,14 +193,14 @@ enum ThemeIdentifier: String, CaseIterable, Identifiable, Codable {
         case .tavernCandlelight: return "A dark room lit by one warm flame."
         case .inkAndCinnabar: return "Cool black page, warm paper ink, one red mark."
         case .slateAndBrass: return "Cold stone and worn brass. Quiet and legible."
-        case .verdigris: return "Damp stone and oxidised copper."
+        case .verdigris: return "Damp stone and oxidized copper."
         case .abyssal: return "Deep water. Cold dark, one cold light."
         case .nightshade: return "Violet-black, and something luminous in it."
         case .highContrast: return "Maximum legibility. For bad light and tired eyes."
         case .parchment: return "Light. Printed-page black on warm paper."
-        case .vellum: return "Light and cool. Grey paper, deep teal ink."
+        case .vellum: return "Light and cool. Gray paper, deep teal ink."
         case .colorblindDark: return "Blue for good, orange for bad. No red-green pairs."
-        case .colorblindLight: return "The same colour-blind-safe pairs on a light page."
+        case .colorblindLight: return "The same color-blind-safe pairs on a light page."
         }
     }
 
@@ -295,7 +295,7 @@ extension ThemePalette {
         conditionSensory: Color(red: 0.48, green: 0.58, blue: 0.66),
         conditionMental: Color(red: 0.62, green: 0.48, blue: 0.78),
         // Clay rather than the bronze the warm palettes use: bronze and this
-        // palette's amber "ongoing" are near-neighbours in RGB.
+        // palette's amber "ongoing" are near-neighbors in RGB.
         conditionRestraint: Color(red: 0.72, green: 0.50, blue: 0.46),
         conditionDisabling: Color(red: 0.34, green: 0.66, blue: 0.64),
         conditionOngoing: Color(red: 0.95, green: 0.55, blue: 0.18),
@@ -303,8 +303,8 @@ extension ThemePalette {
         colorScheme: .dark
     )
 
-    /// Desaturated blue-grey stone with worn brass. The quiet one — least
-    /// flavour, most legible, and the one that sits most comfortably next to
+    /// Desaturated blue-gray stone with worn brass. The quiet one — least
+    /// flavor, most legible, and the one that sits most comfortably next to
     /// Apple's own apps.
     static let slateAndBrass = ThemePalette(
         background: Color(red: 0.105, green: 0.115, blue: 0.125),
@@ -339,11 +339,11 @@ extension ThemePalette {
         colorScheme: .dark
     )
 
-    /// Damp stone and oxidised copper. The green accent is the point: with a cool
-    /// grey-green ground, an accent from the same family but far more saturated
-    /// reads as *the metal in the wall* rather than as a colour laid on top.
+    /// Damp stone and oxidized copper. The green accent is the point: with a cool
+    /// gray-green ground, an accent from the same family but far more saturated
+    /// reads as *the metal in the wall* rather than as a color laid on top.
     /// `conditionDisabling` gives up its usual teal here — teal is the accent's
-    /// own neighbourhood — and takes magenta instead.
+    /// own neighborhood — and takes magenta instead.
     static let verdigris = ThemePalette(
         background: Color(red: 0.085, green: 0.098, blue: 0.095),
         backgroundLift: Color(red: 0.115, green: 0.132, blue: 0.128),
@@ -412,7 +412,7 @@ extension ThemePalette {
     /// ground rather than a brighter version of it, which is what stops the
     /// accent disappearing into the scheme the way a magenta accent would here.
     /// `conditionMental` is pushed hard toward pink for the same reason — violet
-    /// is the *room's* colour in this palette, so a violet chip says nothing.
+    /// is the *room's* color in this palette, so a violet chip says nothing.
     static let nightshade = ThemePalette(
         background: Color(red: 0.078, green: 0.062, blue: 0.098),
         backgroundLift: Color(red: 0.108, green: 0.088, blue: 0.135),
@@ -525,7 +525,7 @@ extension ThemePalette {
 }
 
 extension ThemePalette {
-    /// Light but cool — grey paper and deep teal ink, where Parchment is warm
+    /// Light but cool — gray paper and deep teal ink, where Parchment is warm
     /// paper and oxblood. Two light themes earn their place because the choice
     /// between them isn't decorative: paper white and screen white read as
     /// different materials, and which one a room's lighting flatters varies.

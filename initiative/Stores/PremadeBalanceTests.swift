@@ -289,7 +289,7 @@ final class FullCombatSimulationTests: XCTestCase {
         next(session)
         next(session, [("Death save", .success)])
         assertTurn("Cael", round: 3, session)
-        XCTAssertTrue(member("Cael", session).isStabilised)
+        XCTAssertTrue(member("Cael", session).isStabilized)
         XCTAssertFalse(member("Cael", session).isDead)
 
         next(session)

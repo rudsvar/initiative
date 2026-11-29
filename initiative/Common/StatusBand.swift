@@ -19,7 +19,7 @@ enum StatusBand {
     }
 
     /// A plain band for how hard the creature is to hit, instead of a bare number.
-    /// Named by AC level, not by the kind of armour worn. Deliberately no colour:
+    /// Named by AC level, not by the kind of armor worn. Deliberately no color:
     /// AC is neither good nor bad the way HP is, so no band suggests a verdict.
     static func armorClass(_ ac: Int) -> String {
         if ac >= 17 { return "High AC" }

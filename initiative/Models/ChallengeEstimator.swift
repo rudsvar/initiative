@@ -10,7 +10,7 @@ import Foundation
 /// assumption the premade balance test makes). Its estimate is the rating whose
 /// benchmark creature has the closest staying power.
 ///
-/// It sees defence only: damage, spells and special abilities are unknown for a
+/// It sees defense only: damage, spells and special abilities are unknown for a
 /// saved creature, so this is a guide and is shown as an estimate.
 struct ChallengeEstimator {
     private struct Benchmark {

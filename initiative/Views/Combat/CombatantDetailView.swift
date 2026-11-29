@@ -369,7 +369,7 @@ struct DeadBadge: View {
 }
 
 /// A tappable chip that doubles as its own status readout. Active state is
-/// carried by fill plus a checkmark, not by colour alone — at chip size a
+/// carried by fill plus a checkmark, not by color alone — at chip size a
 /// "slightly more saturated" version of the same hue isn't a state you can read
 /// at a glance across sixteen of them. The gear is a second, independent tap
 /// target (not nested inside the main button) so configuring never fights with

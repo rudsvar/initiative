@@ -708,7 +708,7 @@ class CombatSession {
     // MARK: - Effects
     //
     // Adding and removing effects lives here rather than in the views that do it
-    // so that the behaviour is testable and so every path logs the same way —
+    // so that the behavior is testable and so every path logs the same way —
     // the log is the session's history, and an effect appearing or going is as
     // much a part of what happened as a hit point change.
 
@@ -761,7 +761,7 @@ class CombatSession {
     /// The combatant the roster marks as current. While prompts are open, the
     /// marker shows whose prompt it is: the combatant whose turn is about to start
     /// when any prompt is theirs, otherwise the one whose turn is ending (a save at
-    /// the end of their own turn). Cancelling clears the prompts and the marker
+    /// the end of their own turn). Canceling clears the prompts and the marker
     /// returns to the turn that is still in progress.
     func highlightedCombatantID(awaiting prompts: [TurnPrompt]) -> UUID? {
         guard !prompts.isEmpty, combatants.indices.contains(currentTurnIndex) else {
@@ -1145,7 +1145,7 @@ class CombatSession {
                 combatantId: combatants[index].id
             )
             if saves.isStable {
-                appendLog("\(combatants[index].name) stabilised", combatantId: combatants[index].id)
+                appendLog("\(combatants[index].name) stabilized", combatantId: combatants[index].id)
             } else if saves.isDead {
                 appendLog("\(combatants[index].name) died", combatantId: combatants[index].id)
             }

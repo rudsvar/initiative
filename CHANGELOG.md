@@ -8,7 +8,7 @@ All notable changes to this project are documented here, newest first.
 
 - A long session name no longer runs into the combat screen's top buttons.
 - Status effects are never green, and burning, poison and bleeding are a warm
-  colour in every theme. Chips that were hard to read are clearer.
+  color in every theme. Chips that were hard to read are clearer.
 
 ### Fixed — combat rules found by playing out fights
 
@@ -49,9 +49,9 @@ All notable changes to this project are documented here, newest first.
 
 - Player view now shows HP as a band (Healthy, Wounded, Critical) for every combatant, party included. The party does not necessarily share hit points, so that is up to the table. This reverses the earlier rule that left the party's numbers visible.
 
-### Changed — AC band has no colour
+### Changed — AC band has no color
 
-- In player view the AC band (Low, Medium, High) is shown in the neutral text colour. AC is not good or bad the way HP is, so the band no longer reads as a verdict.
+- In player view the AC band (Low, Medium, High) is shown in the neutral text color. AC is not good or bad the way HP is, so the band no longer reads as a verdict.
 
 ### Changed — built-in creatures
 
@@ -416,7 +416,7 @@ concentration were dropped rather than deferred — see SPEC → Declined.
 
 ### Fixed
 
-- **Every Form in the app was rendering system-grey rows in all nine themes.**
+- **Every Form in the app was rendering system-gray rows in all nine themes.**
   `listRowBackground` was attached to the `Form` rather than to its rows, where
   it's silently ignored — the accent tint propagated, which is why it looked
   half-right. Now attached per `Section`
@@ -461,9 +461,9 @@ concentration were dropped rather than deferred — see SPEC → Declined.
   the save you just recorded** along with the turn it belonged to
 - **Death saves.** A player at 0 HP starts rolling; one tap per turn for Success
   or Failure, three of either resolving it. Healing above 0 ends it, and so does
-  deleting the log entry for the blow that caused it. Stabilised is a real third
+  deleting the log entry for the blow that caused it. Stabilized is a real third
   state — 0 HP, not rolling, explicitly not dead — and the row shows dying,
-  stabilised and dead differently
+  stabilized and dead differently
 - **A player/NPC tag** on creatures and combatants. Built-ins are NPCs, hand-made
   creatures default to player, and the toggle is visible in the Add Combatant
   sheet at the moment of creation. An NPC at 0 HP still simply dies, which is the
@@ -512,7 +512,7 @@ concentration were dropped rather than deferred — see SPEC → Declined.
 ### Changed — combat screen controls
 
 - **"+" moved to the top right**, where it is on every other screen, and the
-  session options menu (player view, log) took its place at the bottom centre.
+  session options menu (player view, log) took its place at the bottom center.
   The one action that's the same everywhere is now in the same corner
   everywhere, and the two controls that exist only during combat sit together
   with the turn controls
@@ -562,8 +562,8 @@ concentration were dropped rather than deferred — see SPEC → Declined.
     cinnabar accent. The cool-ground/warm-ink pairing is a printed-page
     relationship rather than a screen one, which carries the serif without
     reading as generic fantasy
-  - **Slate & Brass** — blue-grey stone, muted brass. The quiet one
-  - **Verdigris** — damp stone and oxidised copper
+  - **Slate & Brass** — blue-gray stone, muted brass. The quiet one
+  - **Verdigris** — damp stone and oxidized copper
   - **Abyssal** — deep water; the one palette whose accent is colder than its
     ground
   - **Nightshade** — violet-black with a luminous green complement
@@ -571,7 +571,7 @@ concentration were dropped rather than deferred — see SPEC → Declined.
     legibility setting rather than a mood, and the one palette that deliberately
     breaks the muted-colors house rule
   - **Parchment** — light: warm paper, near-black serif, oxblood accent
-  - **Vellum** — light and cool: grey paper, deep teal ink
+  - **Vellum** — light and cool: gray paper, deep teal ink
 - The picker splits dark from light, since that's the first decision a person is
   actually making
 - **`ThemePalette` / `ThemeIdentifier` / `ThemeController`**: colors moved out of
@@ -579,7 +579,7 @@ concentration were dropped rather than deferred — see SPEC → Declined.
   palette. No view was edited to support this — because `ThemeController` is
   `@Observable` and SwiftUI's observation tracking follows reads through static
   accessors, `Theme.surface` re-renders on change on its own. Selection persists
-  in `UserDefaults`; an unrecognised stored value falls back to the default
+  in `UserDefaults`; an unrecognized stored value falls back to the default
 - A palette declares its own `colorScheme`, forced app-wide, so system-drawn
   chrome follows a light theme too. `Theme.applyNavigationBarAppearance()` now
   also updates live nav bars, since `UINavigationBar.appearance()` alone only
@@ -592,7 +592,7 @@ concentration were dropped rather than deferred — see SPEC → Declined.
   contrast per text level per surface, accent legibility, declared-vs-actual
   color scheme, and nothing within 0.3 RGB of the accent. Plus
   `ThemeControllerTests` for the persistence edges (fresh install, relaunch,
-  unrecognised stored value)
+  unrecognized stored value)
 
 ### Fixed
 

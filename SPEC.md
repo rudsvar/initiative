@@ -233,10 +233,10 @@ combatant and the detail screen's Health card both use the same component)
   there, as a grant does. Max HP: lowered or raised
   directly; raising also raises current HP (a buff or level-up). Temporary HP
   never stacks: a new grant keeps the larger (see below)
-- **On the roster, a buffed number is bold and coloured, with no amount.**
+- **On the roster, a buffed number is bold and colored, with no amount.**
   Current HP shows the total in play (temporary HP included, as AC includes
   temporary AC) and is bold green while temporary HP lasts; AC is bold blue
-  (the shield's colour) while temporary AC lasts. A max HP or AC change is bold
+  (the shield's color) while temporary AC lasts. A max HP or AC change is bold
   green (blue for AC) or red until that
   combatant's turn starts. How much of it is temporary or changed is only on
   the detail screen: a "+N" under each number was tried and dropped as
@@ -283,7 +283,7 @@ out-of-scope in an earlier draft of this section, was added — see the
 **Main Screen (Combat View)**
 ```
 ┌─────────────────────────────────┐
-│ ← ▤  [Session Name / Round N] 👁 +│  (toolbar, title on the centre line)
+│ ← ▤  [Session Name / Round N] 👁 +│  (toolbar, title on the center line)
 ├─────────────────────────────────┤
 │                                 │
 │  20  [P1: Alice]                │
@@ -296,13 +296,13 @@ out-of-scope in an earlier draft of this section, was added — see the
 ```
 
 **Toolbar**: two icons on each side, grouped into one capsule per side, so
-both sides are about the same width and the title sits on the screen's centre
+both sides are about the same width and the title sits on the screen's center
 line without being measured.
 - **Back** (leading, `chevron.left`, no "Menu" text): returns to the main menu,
   autosaves first
 - **Log** (leading, `list.bullet.rectangle`): opens the session log (§9). Chosen
   over `list.bullet.clipboard` because it is about as wide as the eye opposite;
-  the narrower clipboard pulled the title about 10 points off-centre
+  the narrower clipboard pulled the title about 10 points off-center
 - **Session name + Round N** (`.principal`): a two-line stack, editable name
   field above, plain round counter below, neither a button. It fills the space
   between the two sides. A tap anywhere else on the screen ends editing
@@ -311,7 +311,7 @@ line without being measured.
 - **Add Combatant** (trailing, `+`, in the corner): opens the add-combatant
   modal (`AddCombatantSheet`), the same top-right corner this action sits in on
   every other screen (Creatures, Encounters)
-- Tried and dropped: a ⋯ menu beside + (the title went off-centre, and
+- Tried and dropped: a ⋯ menu beside + (the title went off-center, and
   measuring it back into place left an invisible title over the back button
   that swallowed taps), a ⋯ menu in the bottom bar (its menu grew oddly out of
   the glass), a small options sheet, the log behind the round counter, and the
@@ -657,7 +657,7 @@ and nothing at runtime would object.
 **Defaults are additive, never all-or-nothing.** `installDefaults()` runs on every
 launch on both stores and installs any built-in that isn't currently present:
 
-| Situation | Behaviour |
+| Situation | Behavior |
 |---|---|
 | Built-in missing (new this version, or renamed away) | installed |
 | User already has a preset with that name | left alone — their version is never overwritten |
@@ -673,7 +673,7 @@ point to be whittled down. Concretely:
 
 - No Delete swipe action on a built-in row; it offers **Duplicate** instead.
 - Tapping one opens the same sheet with every field disabled and **Duplicate**
-  where Save would be. Showing the familiar fields greyed out makes the
+  where Save would be. Showing the familiar fields grayed out makes the
   relationship between original and copy obvious in a way a separate detail
   screen wouldn't.
 - `PresetStore.upsert` — which runs whenever a combatant is added — **refuses to
@@ -787,18 +787,18 @@ view to thread an environment value through.
 |---|---|---|---|
 | **Tavern Candlelight** (default) | warm near-black | candle gold | The original. A dark room lit by one flame. |
 | **Ink & Cinnabar** | cool blue-black | cinnabar red | Warm off-white text on a cool ground — a printed-page relationship rather than a screen one, which is what carries the serif without reading as generic-fantasy. Red already means urgency, so `conditionOngoing` moves to a cold acid green to keep red meaning one thing. |
-| **Slate & Brass** | blue-grey stone | muted brass | The quiet one; least flavour, most legible. `conditionRestraint` is clay rather than the bronze the warm palettes use, since bronze is indistinguishable from brass. |
-| **Verdigris** | dark grey-green | oxidised copper | An accent from the ground's own family but far more saturated, so it reads as metal in the wall. `conditionDisabling` gives up teal here — teal is the accent's neighbourhood — and takes magenta. |
+| **Slate & Brass** | blue-gray stone | muted brass | The quiet one; least flavor, most legible. `conditionRestraint` is clay rather than the bronze the warm palettes use, since bronze is indistinguishable from brass. |
+| **Verdigris** | dark gray-green | oxidized copper | An accent from the ground's own family but far more saturated, so it reads as metal in the wall. `conditionDisabling` gives up teal here — teal is the accent's neighborhood — and takes magenta. |
 | **Abyssal** | blue-black | bioluminescent cyan | The only palette whose accent is *colder* than its ground, which is worth having precisely because every other theme warms up to mark the current turn. |
-| **Nightshade** | violet-black | luminous green | Green is the ground's complement rather than a brighter version of it. `conditionMental` is pushed hard toward pink, since violet is the room's colour here and a violet chip would say nothing. |
+| **Nightshade** | violet-black | luminous green | Green is the ground's complement rather than a brighter version of it. `conditionMental` is pushed hard toward pink, since violet is the room's color here and a violet chip would say nothing. |
 | **High Contrast** | pure black | bright yellow | Not a mood — a legibility setting for a badly lit table or tired eyes. The one palette that deliberately breaks the muted-colors rule, with stronger borders too. |
 | **Parchment** | warm paper (light) | oxblood | Offered, never the default: a white phone at a dim table is a flashlight in everyone's face. Status and condition colors are darkened across the board — mid-tones that work on black wash out on paper. |
-| **Vellum** | cool grey paper (light) | deep teal | The second light theme earns its place because paper white and screen white read as different materials, and which one a room flatters varies. |
+| **Vellum** | cool gray paper (light) | deep teal | The second light theme earns its place because paper white and screen white read as different materials, and which one a room flatters varies. |
 
 A palette also declares its `colorScheme`, forced app-wide from `RootView`, so
 everything system-drawn (keyboard, native toolbar chrome, `Form`/`List` defaults)
 follows the theme rather than the device setting. Selection persists in
-`UserDefaults` under `selectedTheme`; an unrecognised stored value falls back to
+`UserDefaults` under `selectedTheme`; an unrecognized stored value falls back to
 the default rather than failing. The picker is **Main Menu → Appearance**
 (`AppearanceView`), which draws each option in its own colors — a palette is the
 one setting whose label genuinely can't describe the choice — and splits dark
@@ -900,7 +900,7 @@ how they resolve — which is why they're one mechanism rather than a feature
 each. `Effect` carries a `kind` (`.condition` — something wrong with you —
 or `.cooldown` — something you can't do yet), which changes only wording and
 weight: cooldown chips take the quiet `textTertiary` treatment the reaction chip
-already uses, because "Breath Weapon" shouldn't shout in the same colour as
+already uses, because "Breath Weapon" shouldn't shout in the same color as
 "Burning".
 
 `DurationType.untilRollSucceeds(at:hint:)` is the case that doesn't count down.
@@ -1065,9 +1065,9 @@ simply dead, exactly as before — which is the entire reason the tag exists, si
 otherwise every killed goblin would acquire a clock.
 
 At the start of a dying combatant's turn the prompt asks for the outcome, one
-tap: **Success** or **Failure**. Three successes stabilises, three failures
+tap: **Success** or **Failure**. Three successes stabilizes, three failures
 kills. Both are tracked because both count — you can fail twice and be healed, or
-succeed three times and stabilise.
+succeed three times and stabilize.
 
 This is the one piece of temporary state that deliberately **isn't** an `Effect`.
 Everything else resolves one way; here both outcomes matter, and bending
@@ -1078,7 +1078,7 @@ the turn prompt.
 Three states have to stay distinguishable, and the row shows each differently:
 **dying** (a filled `statusBad` badge, at full opacity — it's the most
 time-critical thing on the screen, and fading it would say the opposite),
-**stabilised** (0 HP, not rolling, explicitly not dead), and **dead**. Healing
+**stabilized** (0 HP, not rolling, explicitly not dead), and **dead**. Healing
 above 0 ends the situation outright; so does deleting the log entry for the blow
 that caused it, since the log is the HP undo mechanism and leaving someone
 rolling death saves at full health would be worse than either.
@@ -1098,7 +1098,7 @@ each of those.
   the turn-anchored cases don't, and are inert if one somehow appears.
 - **Rolls come due when the round wraps**, riding on the advance that increments
   it. `TurnPrompt.combatantID` is therefore optional — the round belongs to no
-  one — and such a prompt is labelled "The round".
+  one — and such a prompt is labeled "The round".
 - Ticking, undo and persistence all follow the existing paths: round effects are
   part of the history snapshot, so Previous restores a countdown, and part of
   `SessionRecord` (optional, so older saves load empty).

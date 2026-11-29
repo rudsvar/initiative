@@ -146,7 +146,7 @@ class PresetStore {
     /// **Built-in creatures are never modified by this.** Adding a combatant
     /// called "Goblin" with 12 HP would otherwise quietly rewrite the built-in
     /// Goblin's stats — an edit to read-only content through the back door.
-    /// Nothing is saved in that case; to keep customised stats, copy the built-in
+    /// Nothing is saved in that case; to keep customized stats, copy the built-in
     /// and name the copy.
     func upsert(name: String, maxHP: Int?, armorClass: Int? = nil, initiativeBonus: Int? = nil, isPlayer: Bool = false) {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
@@ -164,7 +164,7 @@ class PresetStore {
 
     /// Saves an editable copy of a preset under the name the owner chose, and
     /// returns it. The caller checks the name with `CloneName.isValid` first.
-    /// This is the only route from a built-in creature to a customised one.
+    /// This is the only route from a built-in creature to a customized one.
     @discardableResult
     func clone(_ preset: CreaturePreset, named name: String, isPlayer: Bool, stats: CloneStats? = nil) -> CreaturePreset {
         let stats = stats ?? CloneStats(preset)

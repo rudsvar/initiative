@@ -68,7 +68,7 @@ struct LogEntry: Identifiable, Codable {
     /// Written by hand for one migration: builds before 2026-11-19 logged
     /// temporary HP taken off by hand as `damage`. Replayed as damage it hits real
     /// HP once an earlier grant is deleted, so it loads as `lowerTemporaryHP`.
-    /// Those entries are recognised by the text that build wrote for them.
+    /// Those entries are recognized by the text that build wrote for them.
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)

@@ -163,7 +163,7 @@ private struct SelfSizingSheetModifier: ViewModifier {
             )
             .onPreferenceChange(HeightPreferenceKey.self) { height = $0 }
             // Pinned to the top: the sheet's own padding then sits where it is
-            // meant to, instead of the content being centred in a sheet whose
+            // meant to, instead of the content being centered in a sheet whose
             // usable height differs from the detent by the bottom inset.
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(

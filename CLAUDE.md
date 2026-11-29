@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Working guidelines
 
+- **American spelling** in app text, docs, comments and names.
 - **Keep it simple.** The smallest change that works. No speculative
   abstractions, no features nobody asked for.
-- **One implementation for shared behaviour.** When the same functionality
+- **One implementation for shared behavior.** When the same functionality
   appears in more than one place (a list, a picker, a clone action), it is
   built once and reused, so the places cannot drift apart. Build the shared
   piece first, then point each screen at it.
@@ -19,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Test first when possible (TDD).** Write the failing test, watch it fail,
   then make it pass. This applies to all model and store logic.
 - **Show the app after significant changes.** After a change to layout,
-  navigation, persistence or model behaviour, boot a simulator, build, install
+  navigation, persistence or model behavior, boot a simulator, build, install
   and launch the app so the owner can look at it on the virtual phone. Do
   this with the commands in "Looking at UI changes" below, then say which
   screen to check.
@@ -56,7 +57,7 @@ changes, change it here and in the section it points to.
 - **Balance:** when built-in creatures or encounters change, run the premade
   encounter simulation; see "Working guidelines".
 - **Public repo:** no trademark names and no copyrighted material unless its
-  licence allows it; see "Public repo rules".
+  license allows it; see "Public repo rules".
 
 ## Public repo rules (read before any commit)
 
@@ -68,8 +69,8 @@ change against these rules:
   assets, history or listing text. The list of banned names is not committed:
   it lives in `scripts/banned-terms.local` (git-ignored), and
   `scripts/public-check.sh` reads it. The app is "for tabletop RPGs".
-- **Copyright:** no copyrighted material unless its licence allows it, and
-  then the licence terms are followed exactly. SRD 5.2.1 stat blocks (CC BY
+- **Copyright:** no copyrighted material unless its license allows it, and
+  then the license terms are followed exactly. SRD 5.2.1 stat blocks (CC BY
   4.0) are the current case: they are marked `// SRD 5.2.1` in
   `DefaultContent.swift`, and `NOTICE` keeps the SRD's attribution statement
   word for word. Do not write a comment that says numbers are "not copied"
@@ -121,7 +122,7 @@ SDK older than iOS 27, so keep that pin on the newest Xcode the image offers.
   Beta builds keep the version and differ by build number, which CI sets: it
   stays `1.0.0` until the first store release, and `CHANGELOG.md` collects
   everything under "Unreleased". After that release, bump it once per store
-  release: PATCH for fixes only, MINOR for a new feature or changed behaviour,
+  release: PATCH for fixes only, MINOR for a new feature or changed behavior,
   MAJOR for a big change.
 - **Prune redundant tests.** When a test repeats what another test already
   covers, remove or merge it, in its own commit. Clean up a few at a time as
@@ -320,17 +321,17 @@ This keeps the project structure reproducible and diffable (the generated `.pbxp
 - Currently no external packages; SwiftUI is built-in
 - If you add a package dependency, add it to `project.yml` under the target's `dependencies` section
 
-## Colour and colour-blindness
+## Color and color-blindness
 
-Every theme must work for people with colour-vision deficiency. The palettes
+Every theme must work for people with color-vision deficiency. The palettes
 are built on the Okabe-Ito set, which was designed to stay distinct under the
 common types: protanopia and deuteranopia (red-green) and tritanopia (blue-yellow).
 
 - **Good is blue, bad is orange or vermillion, warning is yellow, info is
   bluish green or teal.** Never pair red with green for status, and never pair
   blue with purple or with green for two states that matter together.
-- **Colour is never the only cue.** A status also shows in text, weight, an
-  icon, or position. A changed number is bold and coloured, and the detail
+- **Color is never the only cue.** A status also shows in text, weight, an
+  icon, or position. A changed number is bold and colored, and the detail
   screen shows the amount; a band is named in words ("Medium AC").
 - **Check every palette under simulated deficiency** before it ships: protanopia,
   deuteranopia, tritanopia and achromatopsia. Chrome DevTools (Rendering tab)
@@ -338,12 +339,12 @@ common types: protanopia and deuteranopia (red-green) and tritanopia (blue-yello
   `ThemePaletteTests` checks contrast, the elevation ladder and accent clearance
   for every palette; it does not simulate deficiency, so the check above is still
   needed for any palette change.
-- **Keep the status colours apart by lightness as well as hue**, so they still
-  separate in greyscale and under low vision.
-- **Status effects, in every theme:** no condition colour is green or the theme's
-  good colour, damage over time is warm (rose through orange), and every chip
+- **Keep the status colors apart by lightness as well as hue**, so they still
+  separate in grayscale and under low vision.
+- **Status effects, in every theme:** no condition color is green or the theme's
+  good color, damage over time is warm (rose through orange), and every chip
   keeps a contrast of at least 3:1. `ThemePaletteTests` checks all of this.
-- **Colour-blind themes** are `colorblindDark` and `colorblindLight`. They use the
+- **Color-blind themes** are `colorblindDark` and `colorblindLight`. They use the
   same status roles as the others, with the Okabe-Ito pairs above.
 
 ## Verifying on the phone: test scenarios

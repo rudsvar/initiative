@@ -111,7 +111,7 @@ struct ContentView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar {
             // Two icons on each side, so both sides are the same width and the
-            // title sits on the screen's centre line without being measured.
+            // title sits on the screen's center line without being measured.
             ToolbarItemGroup(placement: .navigationBarLeading) {
                 Button(action: backToMenu) {
                     Image(systemName: "chevron.left")
@@ -137,7 +137,7 @@ struct ContentView: View {
                         .allowsHitTesting(false)
                 }
                 // Fills the space between the buttons; with two icons on each
-                // side that space is centred on the screen.
+                // side that space is centered on the screen.
                 .frame(maxWidth: .infinity)
             }
 
@@ -348,7 +348,7 @@ struct CombatantRow: View {
                 } else {
                     // Marked for as long as temporary AC lasts, as current HP is
                     // for temporary HP; otherwise for a change since the turn began.
-                    // Raised AC is blue, the shield's colour, rather than green.
+                    // Raised AC is blue, the shield's color, rather than green.
                     marked(ac, change: combatant.temporaryAC != nil ? 1 : combatant.recentACChange, raisedColor: Theme.statusInfo)
                 }
             }
@@ -402,7 +402,7 @@ struct CombatantRow: View {
             // symbols alone. Concentration shows here too, first, since damage
             // can break it; Reaction lives only on the detail screen.
             // FlowLayout wraps to the next line on overflow.
-            if !combatant.visibleEffects.isEmpty || combatant.isStabilised || combatant.isConcentrating {
+            if !combatant.visibleEffects.isEmpty || combatant.isStabilized || combatant.isConcentrating {
                 FlowLayout {
                     if combatant.isConcentrating {
                         StatusChip(symbolName: "wand.and.rays", label: "Concentrating", color: Theme.statusInfo)
@@ -411,11 +411,11 @@ struct CombatantRow: View {
                     ForEach(combatant.visibleEffects) { effect in
                         StatusChip(symbolName: effect.symbolName, label: effect.name, color: effect.tint)
                     }
-                    // Stabilised is a status, not a mark: at 0 HP, not rolling, not
-                    // waking up. Yellow, the warning colour, so it reads as "still
+                    // Stabilized is a status, not a mark: at 0 HP, not rolling, not
+                    // waking up. Yellow, the warning color, so it reads as "still
                     // down" without the alarm of the red Dying chip.
-                    if combatant.isStabilised {
-                        StatusChip(symbolName: "bandage.fill", label: "Stabilised", color: Theme.statusWarn)
+                    if combatant.isStabilized {
+                        StatusChip(symbolName: "bandage.fill", label: "Stabilized", color: Theme.statusWarn)
                     }
                 }
                 .frame(width: rowWidth, alignment: .leading)

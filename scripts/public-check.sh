@@ -36,7 +36,7 @@ if [ "${1:-}" = "--message" ]; then
 fi
 
 # NOTICE carries the SRD 5.2.1 attribution statement verbatim, which the
-# licence requires, so it is the one file skipped.
+# license requires, so it is the one file skipped.
 SKIP=':!NOTICE :!scripts/public-check.sh :!scripts/banned-terms.local'
 fail=0
 

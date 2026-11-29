@@ -86,7 +86,7 @@ struct Combatant: Identifiable, Codable {
     }
 
     /// Effects meant for user-facing display. Excludes the internal reaction marker,
-    /// and the Dying effect once its tally is resolved: stabilised and dead have
+    /// and the Dying effect once its tally is resolved: stabilized and dead have
     /// their own marks, so a "Dying" chip would contradict them.
     var visibleEffects: [Effect] {
         effects.filter { effect in
@@ -96,21 +96,21 @@ struct Combatant: Identifiable, Codable {
         }
     }
 
-    /// Down but not out: rolling death saves, neither stabilised nor dead.
+    /// Down but not out: rolling death saves, neither stabilized nor dead.
     var isDying: Bool {
         guard let deathSaves else { return false }
         return !deathSaves.isResolved
     }
 
-    /// At 0 HP and stabilised — no longer rolling, and explicitly not dead.
-    var isStabilised: Bool {
+    /// At 0 HP and stabilized — no longer rolling, and explicitly not dead.
+    var isStabilized: Bool {
         deathSaves?.isStable == true
     }
 
     /// Only meaningful once HP tracking is enabled (maxHP/currentHP non-nil).
     ///
     /// Once death saves are in play they decide this instead of the HP value:
-    /// a dying or stabilised combatant sits at 0 HP without being dead, which is
+    /// a dying or stabilized combatant sits at 0 HP without being dead, which is
     /// the whole point of the mechanic.
     var isDead: Bool {
         if let deathSaves { return deathSaves.isDead }

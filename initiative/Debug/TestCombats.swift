@@ -101,7 +101,7 @@ enum TestCombats {
     }
 
     /// A Wolf (SRD stat block) at 7 of 11 HP, AC 12 lowered by 2: checks the stat facts
-    /// in the top box, the HP and AC changes beside their numbers, and the colours.
+    /// in the top box, the HP and AC changes beside their numbers, and the colors.
     static func wolfWithChanges() -> CombatSession {
         let session = CombatSession()
         session.addCombatant(name: "Wolf", initiative: 12, maxHP: 11, armorClass: 12)
