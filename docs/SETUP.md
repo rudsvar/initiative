@@ -55,7 +55,7 @@ xcodebuild test -scheme initiative -destination "platform=iOS Simulator,id=<UDID
 
 | Workflow | File | When it runs | What it does |
 | --- | --- | --- | --- |
-| Public repo check | `.github/workflows/public-check.yml` | Every branch push and pull request, and first in every beta upload | Runs `scripts/public-check.sh` and the test suite. |
+| Public repo check | `.github/workflows/public-check.yml` | Every branch push and pull request, and first in every beta upload | Runs `scripts/public-check.sh`, then generates the project from `project.yml` and runs the test suite. |
 | Beta upload | `.github/workflows/testflight.yml` | A `beta-*` tag, or by hand (`workflow_dispatch`) | After the check and tests pass, archives the Release build and uploads it for beta testing. |
 
 ### Beta uploads
@@ -70,11 +70,15 @@ git push origin beta-2026-11-29
 
 Add `.2`, `.3` and so on for further betas the same day. Use a plain tag with no
 message: the public-repo check does not read tag names or tag messages, and both
-are public. The tag name is only a label; CI sets the build number. The check and
-tests run again for the tag, even if they already passed on `main`.
+are public. The tag name is only a label; CI sets the build number.
+
+The public check always runs again for a beta. The tests are skipped only if a
+push of the same commit has already passed them. If that run failed, is still
+going or never happened, the beta runs them itself. So tag after the run for
+`main` has passed.
 
 To upload without a tag, run `gh workflow run testflight.yml`, or use "Run
-workflow" on the site. It runs the same check and tests first.
+workflow" on the site. It follows the same rules for the check and tests.
 
 `v*` tags mark store releases (see [RELEASE.md](RELEASE.md)) and upload nothing.
 

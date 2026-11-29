@@ -306,6 +306,9 @@ The `.xcodeproj` is *generated* from `project.yml`, not hand-edited. Always modi
 ```bash
 xcodegen generate
 ```
+CI generates the project before testing and uploading, so `project.yml` is what
+counts there; the committed copy is only a convenience for opening the app.
+
 This keeps the project structure reproducible and diffable (the generated `.pbxproj` is large XML, so diffs are hard to read).
 
 **Code organization**:

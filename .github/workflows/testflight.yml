@@ -1,8 +1,9 @@
 name: Beta upload
 
 # Uploads a build for beta testing when a beta-* tag is pushed, or when started
-# by hand. Both run the public-repo check and test suite first. Skips with a
-# clear message until the upload secrets exist.
+# by hand. Both run the public-repo check first, and the test suite unless a push
+# of the same commit already passed it. Skips with a clear message until the
+# upload secrets exist.
 
 on:
   push:
@@ -10,8 +11,32 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Has a push of this exact commit already passed the check and tests? Any doubt,
+  # including a failed lookup, counts as no.
+  tested:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    outputs:
+      passed: ${{ steps.lookup.outputs.passed }}
+    steps:
+      - id: lookup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/public-check.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" --jq .total_count) || count=0
+          if [ "${count:-0}" -gt 0 ]; then
+            echo "::notice::Tests already passed for this commit, so they are skipped."
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
+    needs: tested
     uses: ./.github/workflows/public-check.yml
+    with:
+      skip_tests: ${{ needs.tested.outputs.passed == 'true' }}
     secrets: inherit
 
   upload:
