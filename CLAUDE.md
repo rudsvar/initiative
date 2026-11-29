@@ -120,7 +120,8 @@ SDK older than iOS 27, so keep that pin on the newest Xcode the image offers.
   A `beta-*` tag uploads a beta build; see "Beta uploads" in `docs/SETUP.md`.
 - **Versioning.** `MARKETING_VERSION` in `project.yml` is `MAJOR.MINOR.PATCH`.
   Beta builds keep the version and differ by build number, which CI sets: it
-  stays `1.0.0` until the first store release, and `CHANGELOG.md` collects
+  stays `1.0.1` until the first store release (a 1.0.1 beta has gone out, and
+  the beta app lists a lower version below it), and `CHANGELOG.md` collects
   everything under "Unreleased". After that release, bump it once per store
   release: PATCH for fixes only, MINOR for a new feature or changed behavior,
   MAJOR for a big change.

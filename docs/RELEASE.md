@@ -23,7 +23,8 @@ Status (2026-11-29): in beta. The first public release is being prepared.
 - [ ] **Store listing text**, written in the owner's voice and checked against the
   rules in `CLAUDE.md` (no trademark names):
   - Name (up to 30 characters) and subtitle (up to 30 characters).
-  - Description and "What's New" for version 1.0.
+  - Description and "What's New" for version 1.0.1. The version in the store
+    console must say 1.0.1 too.
   - Keywords (up to 100 characters, comma-separated, no spaces after commas).
   - Category (suggested: Utilities or Reference; check the store guidelines).
   - Copyright line.
@@ -54,7 +55,7 @@ Status (2026-11-29): in beta. The first public release is being prepared.
   including the Creatures stat columns, a saved session after relaunch, and the
   home-screen name after a fresh install.
 - [ ] Run the full test suite and `scripts/public-check.sh`.
-- [ ] Set `MARKETING_VERSION` in `project.yml` for the release (`1.0.0` for the
+- [ ] Set `MARKETING_VERSION` in `project.yml` for the release (`1.0.1` for the
   first; after that, as in "Versioning" in `CLAUDE.md`). Build numbers come from
   CI.
 - [ ] Update `CHANGELOG.md`: move "Unreleased" under the version number, using the
