@@ -6,6 +6,7 @@ All notable changes to this project are documented here, newest first.
 
 ### Fixed
 
+- The Next Turn arrow is easier to see: it is dark on the accent color, not white.
 - A long session name no longer runs into the combat screen's top buttons.
 - Status effects are never green, and burning, poison and bleeding are a warm
   color in every theme. Chips that were hard to read are clearer.

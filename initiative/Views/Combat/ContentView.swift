@@ -256,11 +256,18 @@ private struct TurnControlBar: View {
         prominent: Bool = false,
         action: @escaping () -> Void
     ) -> some View {
+        let symbol = Image(systemName: systemImage)
+            .font(Theme.Typography.iconPrimaryAction)
+            .frame(width: 52, height: 52)
+            .contentShape(Rectangle())
         let button = Button(action: action) {
-            Image(systemName: systemImage)
-                .font(Theme.Typography.iconPrimaryAction)
-                .frame(width: 52, height: 52)
-                .contentShape(Rectangle())
+            // The system draws a prominent glass button's symbol white, which is
+            // faint on a bright accent.
+            if prominent && canAdvance {
+                symbol.foregroundStyle(Theme.accentForeground)
+            } else {
+                symbol
+            }
         }
         .accessibilityLabel(label)
 
