@@ -298,8 +298,9 @@ out-of-scope in an earlier draft of this section, was added — see the
 **Toolbar**: two icons on each side, grouped into one capsule per side, so
 both sides are about the same width and the title sits on the screen's center
 line without being measured.
-- **Back** (leading, `chevron.left`, no "Menu" text): returns to the main menu,
-  autosaves first
+- **Back** (leading, `chevron.left`): autosaves, then goes one screen back, to
+  wherever the combat was opened from (New Session, Load Session or the main
+  menu). Back never skips screens, here or anywhere else
 - **Log** (leading, `list.bullet.rectangle`): opens the session log (§9). Chosen
   over `list.bullet.clipboard` because it is about as wide as the eye opposite;
   the narrower clipboard pulled the title about 10 points off-center

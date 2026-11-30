@@ -5,6 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Working guidelines
 
 - **American spelling** in app text, docs, comments and names.
+- **Back goes one screen back.** Every back button returns to the screen the
+  current one was opened from. It never skips screens or jumps to the main
+  menu.
 - **Keep it simple.** The smallest change that works. No speculative
   abstractions, no features nobody asked for.
 - **One implementation for shared behavior.** When the same functionality
@@ -380,8 +383,9 @@ auto-excluded from the app target and auto-included in the test target via
 
 **Every new piece of testable logic gets a test, and every bug fix gets a regression
 test that fails without the fix and passes with it** — not just "does it build."
-This applies to model/store logic (`CombatSession`, `SessionStore`) directly; there's
-no UI test target, so keep SwiftUI view bodies as thin, trivial derivations of
+This applies to model/store logic (`CombatSession`, `SessionStore`) directly. The
+UI tests in `ScreenshotTests/` cover what needs a running app (layout and
+navigation; see `docs/SETUP.md`) and CI does not run them, so keep SwiftUI view bodies as thin, trivial derivations of
 already-tested model/store state (e.g. `if canResume { ... }` reading a tested
 `SessionStore` method) rather than putting logic worth testing only in a view body.
 Confirm the new/regression test actually exercises the bug: run it against the

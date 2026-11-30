@@ -5,10 +5,6 @@ struct ContentView: View {
     let sessionStore: SessionStore
     let presetStore: PresetStore
     @Binding var path: NavigationPath
-    /// Back goes to the screen before instead of the main menu. Only Test
-    /// Scenarios sets it, so a tester can try one scenario after another.
-    var backReturnsToPreviousScreen = false
-
     @Environment(\.scenePhase) private var scenePhase
     @State private var showAddCombatant = false
     @State private var showLog = false
@@ -113,10 +109,10 @@ struct ContentView: View {
             // Two icons on each side, so both sides are the same width and the
             // title sits on the screen's center line without being measured.
             ToolbarItemGroup(placement: .navigationBarLeading) {
-                Button(action: backToMenu) {
+                Button(action: goBack) {
                     Image(systemName: "chevron.left")
                 }
-                .accessibilityLabel(backReturnsToPreviousScreen ? "Back" : "Back to Menu")
+                .accessibilityLabel("Back")
 
                 Button { showLog = true } label: {
                     Image(systemName: "list.bullet.rectangle")
@@ -198,9 +194,10 @@ struct ContentView: View {
         }
     }
 
-    private func backToMenu() {
+    /// One screen back, to wherever the combat was opened from.
+    private func goBack() {
         autosave()
-        path.removeLast(backReturnsToPreviousScreen ? 1 : path.count)
+        path.removeLast()
     }
 
     private func autosave() {

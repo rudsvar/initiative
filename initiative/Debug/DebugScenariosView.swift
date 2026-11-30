@@ -14,7 +14,7 @@ struct DebugScenariosView: View {
                 let combatants = TestCombats.scenarios[name]!().combatants
                 Button {
                     session.load(TestCombats.scenarios[name]!().makeRecord())
-                    path.append(Route.scenarioCombat)
+                    path.append(Route.combat)
                 } label: {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(Self.title(for: name))
