@@ -4,6 +4,10 @@ All notable changes to this project are documented here, newest first.
 
 ## [Unreleased]
 
+### Changed
+
+- The main menu shows the version and build number at the bottom.
+
 ### Fixed
 
 - The Next Turn arrow is easier to see: it is dark on the accent color, not white.

@@ -82,6 +82,12 @@ struct MainMenuView: View {
                     .sharedStatColumns()
 
                     Spacer(minLength: 0)
+
+                    if let version = AppVersion.label(info: Bundle.main.infoDictionary) {
+                        Text(version)
+                            .font(Theme.Typography.caption)
+                            .foregroundColor(Theme.textTertiary)
+                    }
                 }
                 .padding(.horizontal, Theme.Spacing.xl)
                 .padding(.vertical, Theme.Spacing.xxl)

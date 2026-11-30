@@ -403,6 +403,10 @@ struct CombatSession {
 
 ### 7. Main Menu & Session Persistence
 
+The bottom of the main menu shows the version and build number in small,
+faint text, read from the app itself (`AppVersion`), so a beta report can say
+which build it is about. It is plain text, not a button.
+
 **No explicit save.** There's no "Save Session" button or naming dialog — every combat
 session is automatically saved under its own stable identity as you play. A session's
 name is auto-generated from when it was created (e.g. "Session — Aug 23, 2026 1:45 PM"),
