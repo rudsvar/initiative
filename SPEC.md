@@ -789,11 +789,11 @@ view to thread an environment value through.
 
 | Theme | Ground | Accent | Notes |
 |---|---|---|---|
-| **Tavern Candlelight** (default) | warm near-black | candle gold | The original. A dark room lit by one flame. |
-| **Ink & Cinnabar** | cool blue-black | cinnabar red | Warm off-white text on a cool ground — a printed-page relationship rather than a screen one, which is what carries the serif without reading as generic-fantasy. Red already means urgency, so `conditionOngoing` moves to a cold acid green to keep red meaning one thing. |
+| **Tavern Candlelight** | warm near-black | candle gold | The original. A dark room lit by one flame. |
+| **Ink & Cinnabar** | cool blue-black | cinnabar red | Warm off-white text on a cool ground — a printed-page relationship rather than a screen one, which is what carries the serif without reading as generic-fantasy. Red already means urgency, so `conditionOngoing` is an amber orange, warm but clear of the red. |
 | **Slate & Brass** | blue-gray stone | muted brass | The quiet one; least flavor, most legible. `conditionRestraint` is clay rather than the bronze the warm palettes use, since bronze is indistinguishable from brass. |
 | **Verdigris** | dark gray-green | oxidized copper | An accent from the ground's own family but far more saturated, so it reads as metal in the wall. `conditionDisabling` gives up teal here — teal is the accent's neighborhood — and takes magenta. |
-| **Abyssal** | blue-black | bioluminescent cyan | The only palette whose accent is *colder* than its ground, which is worth having precisely because every other theme warms up to mark the current turn. |
+| **Abyssal** (default) | blue-black | bioluminescent cyan | The default: the clearest of the dark themes apart from High Contrast, and cool like the app icon. The only palette whose accent is *colder* than its ground, which is worth having precisely because every other theme warms up to mark the current turn. |
 | **Nightshade** | violet-black | luminous green | Green is the ground's complement rather than a brighter version of it. `conditionMental` is pushed hard toward pink, since violet is the room's color here and a violet chip would say nothing. |
 | **High Contrast** | pure black | bright yellow | Not a mood — a legibility setting for a badly lit table or tired eyes. The one palette that deliberately breaks the muted-colors rule, with stronger borders too. |
 | **Parchment** | warm paper (light) | oxblood | Offered, never the default: a white phone at a dim table is a flashlight in everyone's face. Status and condition colors are darkened across the board — mid-tones that work on black wash out on paper. |

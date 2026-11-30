@@ -21,7 +21,7 @@ final class ThemeController {
     static let storageKey = "selectedTheme"
 
     /// Used when nothing has been chosen yet, and by "Reset" in the picker.
-    static let defaultSelection: ThemeIdentifier = .tavernCandlelight
+    static let defaultSelection: ThemeIdentifier = .abyssal
 
     @ObservationIgnored private let defaults: UserDefaults
 

@@ -11,7 +11,7 @@ final class ScreenshotTests: XCTestCase {
     }
 
     /// `scene` is `fight` or `menu`. A launch argument overrides the saved theme.
-    private func launch(_ scene: String, theme: String = "tavernCandlelight") {
+    private func launch(_ scene: String, theme: String = "abyssal") {
         app = XCUIApplication()
         // A fixed language and region, so numbers are written the same on any Mac.
         app.launchArguments = ["-screenshot", scene, "-selectedTheme", theme,
@@ -85,5 +85,25 @@ final class ScreenshotTests: XCTestCase {
         launch("fight", theme: "parchment")
         XCTAssertTrue(app.buttons["Next Turn"].waitForExistence(timeout: 15))
         try save("7-combat-light")
+    }
+
+    /// The same fight in the other themes, to choose store screenshots from.
+    func test8CombatInOtherThemes() throws {
+        // `ThemeIdentifier` raw values. Abyssal and Parchment are taken above.
+        let themes = ["tavernCandlelight", "inkAndCinnabar", "slateAndBrass", "verdigris", "nightshade",
+                      "highContrast", "vellum", "colorblindDark", "colorblindLight"]
+        for theme in themes {
+            launch("fight", theme: theme)
+            XCTAssertTrue(app.buttons["Next Turn"].waitForExistence(timeout: 15))
+            try save("8-combat-\(theme)")
+            app.terminate()
+        }
+    }
+
+    func test9Appearance() throws {
+        launch("menu")
+        tap(button(containing: "Appearance"))
+        XCTAssertTrue(app.navigationBars["Appearance"].waitForExistence(timeout: 15))
+        try save("9-appearance")
     }
 }

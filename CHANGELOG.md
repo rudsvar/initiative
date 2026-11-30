@@ -6,6 +6,7 @@ All notable changes to this project are documented here, newest first.
 
 ### Changed
 
+- Abyssal is the default theme. A theme you have picked stays picked.
 - The main menu shows the version and build number at the bottom.
 
 ### Fixed

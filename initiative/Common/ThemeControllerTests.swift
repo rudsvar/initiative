@@ -31,6 +31,19 @@ final class ThemeControllerTests: XCTestCase {
         XCTAssertEqual(controller.palette, ThemeController.defaultSelection.palette)
     }
 
+    /// The default is a product choice (cool and clear, like the app icon), so it
+    /// is pinned: changing it changes the theme of everyone who never picked one.
+    func testTheDefaultThemeIsAbyssal() {
+        XCTAssertEqual(ThemeController.defaultSelection, .abyssal)
+    }
+
+    /// A theme someone picked is theirs, whatever the default is.
+    func testAStoredThemeIsKeptWhenItIsNotTheDefault() {
+        defaults.set("tavernCandlelight", forKey: ThemeController.storageKey)
+
+        XCTAssertEqual(ThemeController(defaults: defaults).selection, .tavernCandlelight)
+    }
+
     func testSelectionSurvivesRelaunch() {
         let first = ThemeController(defaults: defaults)
         first.selection = .inkAndCinnabar

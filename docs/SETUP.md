@@ -124,7 +124,8 @@ Run it before each push: `scripts/public-check.sh`.
 with a 6.9-inch screen. A UI test (`ScreenshotTests`, scheme `screenshots`) taps
 through a debug build showing a fixed fight (`Debug/ScreenshotFight.swift`), and
 the images go to `build/screenshots`. The normal tests do not run it. Look at
-every image before using it.
+every image before using it. The fight is taken in Abyssal (the default) and
+then in every other theme, so there is a range to choose from.
 
 The same scheme holds the layout tests (`LayoutTests`), which need a running app,
 such as that a long session name stays clear of the buttons. CI does not run them.

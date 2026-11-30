@@ -262,7 +262,7 @@ project.yml            # XcodeGen configuration (regenerates .xcodeproj)
   per screen**. Anything else that wants to stand out uses a status/category
   color.
 - **Colors are themeable; the structure is not.** The values live in
-  `ThemePalette` (nine of them, see `ThemeIdentifier`), `ThemeController` owns the
+  `ThemePalette` (see `ThemeIdentifier`), `ThemeController` owns the
   selection, and `Theme`'s color accessors forward to it. **Never name a palette
   in a view** — say `Theme.surface`; SwiftUI re-renders on theme change because
   `ThemeController` is `@Observable` and observation tracking follows reads
