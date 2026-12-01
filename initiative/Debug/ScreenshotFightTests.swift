@@ -5,12 +5,12 @@ import XCTest
 /// The screenshots depend on the fight being in this state.
 final class ScreenshotFightTests: XCTestCase {
 
-    func testItIsBromsTurnInRoundThree() {
+    func testItIsHalesTurnInRoundThree() {
         let session = ScreenshotFight.make()
-        XCTAssertEqual(session.name, "Dragon's Lair")
+        XCTAssertEqual(session.name, "The Cinder Hall")
         XCTAssertEqual(session.roundNumber, 3)
-        XCTAssertEqual(session.currentCombatant?.name, "Brom")
-        XCTAssertEqual(session.combatants.map(\.name), ["Cael", "Young Red Dragon", "Aria", "Cultist Fanatic", "Cultist", "Brom", "Wren"])
+        XCTAssertEqual(session.currentCombatant?.name, "Hale")
+        XCTAssertEqual(session.combatants.map(\.name), ["Young Red Dragon", "Aria", "Cultist Fanatic", "Cultist", "Hale", "Wren"])
     }
 
     func testNextAsksOnlyForWrensDeathSave() {

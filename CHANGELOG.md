@@ -14,6 +14,8 @@ All notable changes to this project are documented here, newest first.
 - Back on the combat screen goes one screen back, to New Session or Load
   Session if you came from there, instead of always to the main menu.
 - The Next Turn arrow is easier to see: it is dark on the accent color, not white.
+- A long combatant name wraps instead of being cut off, as in player view on
+  smaller phones.
 - A long session name no longer runs into the combat screen's top buttons.
 - Status effects are never green, and burning, poison and bleeding are a warm
   color in every theme. Chips that were hard to read are clearer.

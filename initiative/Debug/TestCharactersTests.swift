@@ -9,7 +9,7 @@ final class TestCharactersTests: XCTestCase {
         store.installTestCharacters()
         store.installTestCharacters()
         let characters = store.listPresets().filter { $0.isPlayer }
-        XCTAssertEqual(characters.map(\.name).sorted(), ["Aria", "Brom", "Cael"])
+        XCTAssertEqual(characters.map(\.name).sorted(), ["Aria", "Cael", "Hale"])
     }
 
     func testTestCharactersAreNeverBuiltIn() {

@@ -8,7 +8,7 @@ import Foundation
 enum TestCharacters {
     static let all: [CreaturePreset] = [
         CreaturePreset(name: "Aria", maxHP: 38, armorClass: 16, initiativeBonus: 2, isPlayer: true, challengeRating: nil),
-        CreaturePreset(name: "Brom", maxHP: 52, armorClass: 18, initiativeBonus: 0, isPlayer: true, challengeRating: nil),
+        CreaturePreset(name: "Hale", maxHP: 52, armorClass: 18, initiativeBonus: 0, isPlayer: true, challengeRating: nil),
         CreaturePreset(name: "Cael", maxHP: 29, armorClass: 13, initiativeBonus: 3, isPlayer: true, challengeRating: nil),
     ]
 }

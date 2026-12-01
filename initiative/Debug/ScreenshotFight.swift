@@ -5,23 +5,25 @@ import Foundation
 /// and its followers. Damage is chosen so player view shows every health band. The heroes are made up; the creatures are built-ins. It is
 /// built with the session's own methods and nothing in it is random.
 ///
-/// It is Brom's turn. The next to act is Wren, who is dying, so pressing Next
+/// Six combatants, so that all of them fit above the turn buttons on a
+/// 6.3-inch phone.
+///
+/// It is Hale's turn. The next to act is Wren, who is dying, so pressing Next
 /// asks for a death save.
 enum ScreenshotFight {
 
     static func make() -> CombatSession {
         let session = CombatSession()
-        session.name = "Dragon's Lair"
-        hero("Cael", initiative: 21, maxHP: 29, armorClass: 13, in: session)
+        session.name = "The Cinder Hall"
         creature("Young Red Dragon", initiative: 18, in: session)
         hero("Aria", initiative: 16, maxHP: 38, armorClass: 16, in: session)
         creature("Cultist Fanatic", initiative: 14, in: session)
         creature("Cultist", initiative: 12, in: session)
-        hero("Brom", initiative: 11, maxHP: 52, armorClass: 18, in: session)
+        hero("Hale", initiative: 11, maxHP: 52, armorClass: 18, in: session)
         hero("Wren", initiative: 7, maxHP: 31, armorClass: 15, in: session)
 
-        // Up to Brom's turn in round 3.
-        while !(session.roundNumber == 3 && session.currentCombatant?.name == "Brom") {
+        // Up to Hale's turn in round 3.
+        while !(session.roundNumber == 3 && session.currentCombatant?.name == "Hale") {
             session.nextTurn()
         }
 
@@ -36,14 +38,12 @@ enum ScreenshotFight {
         session.applyDamage(to: id("Cultist Fanatic"), amount: 35)
         add(Effect(name: "Prone", durationType: .untilRemoved), to: "Cultist Fanatic")
 
-        session.applyDamage(to: id("Cael"), amount: 17)
-        add(Effect(name: "Frightened", durationType: .untilRollSucceeds(at: .endOfTurn, hint: nil)), to: "Cael")
-
         session.toggleConcentration(for: id("Aria"))
         session.grantTemporaryHP(to: id("Aria"), amount: 8)
+        add(Effect(name: "Frightened", durationType: .untilRollSucceeds(at: .endOfTurn, hint: nil)), to: "Aria")
 
-        session.applyDamage(to: id("Brom"), amount: 17)
-        add(Effect(name: "Burning", durationType: .untilRemoved), to: "Brom")
+        session.applyDamage(to: id("Hale"), amount: 17)
+        add(Effect(name: "Burning", durationType: .untilRemoved), to: "Hale")
 
         // One hit takes Wren down; then one death save made and one failed.
         session.applyDamage(to: id("Wren"), amount: 31)

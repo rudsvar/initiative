@@ -377,8 +377,10 @@ struct CombatantRow: View {
                         .font(Theme.Typography.iconInline)
                         .foregroundColor(Theme.textTertiary)
                         .accessibilityLabel(combatant.isPlayer ? "Character" : "Creature")
+                    // Wraps rather than being cut off: player view's words leave
+                    // less room, and the table needs the whole name.
                     Text(combatant.name)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .font(Theme.Typography.rowTitle)
                         .foregroundColor(Theme.textPrimary)
                         .strikethrough(combatant.isDead)
