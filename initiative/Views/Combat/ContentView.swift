@@ -20,6 +20,10 @@ struct ContentView: View {
     /// resolves directly, since the turn has already moved.
     @State private var raisedChecks: [TurnPrompt] = []
     @State private var concentrationCheck: TurnPrompt?
+    /// The combatant whose quick HP sheet is open, and a concentration check its
+    /// damage raised, asked once the sheet has gone.
+    @State private var quickHP: QuickHPTarget?
+    @State private var quickHPCheck: TurnPrompt?
 
     private var nameBinding: Binding<String> {
         Binding(get: { session.name }, set: { session.name = $0 })
@@ -46,7 +50,10 @@ struct ContentView: View {
                         CombatantRow(
                             combatant: combatant,
                             isCurrent: isCurrent,
-                            playerViewEnabled: session.playerViewEnabled
+                            playerViewEnabled: session.playerViewEnabled,
+                            // Player view shows bands, not numbers, so no quick HP there.
+                            onHealthTap: combatant.maxHP == nil || session.playerViewEnabled
+                                ? nil : { quickHP = QuickHPTarget(id: combatant.id) }
                         )
                     }
                     .buttonStyle(CardRowButtonStyle(isHighlighted: isCurrent))
@@ -179,6 +186,13 @@ struct ContentView: View {
                 pendingPrompts = []
             }
         }
+        .sheet(item: $quickHP, onDismiss: {
+            concentrationCheck = quickHPCheck
+            quickHPCheck = nil
+        }) { target in
+            QuickHPSheet(session: session, combatantId: target.id,
+                         onDamage: { quickHPCheck = $0 }, close: { quickHP = nil })
+        }
         .concentrationCheckSheet($concentrationCheck, session: session)
     }
 
@@ -285,10 +299,17 @@ private struct TurnControlBar: View {
     }
 }
 
+/// Which combatant's quick HP sheet is open.
+private struct QuickHPTarget: Identifiable {
+    let id: UUID
+}
+
 struct CombatantRow: View {
     let combatant: Combatant
     let isCurrent: Bool
     let playerViewEnabled: Bool
+    /// Opens the quick HP sheet; set when tapping the heart should do that.
+    var onHealthTap: (() -> Void)?
 
     // Computed synchronously (not via GeometryReader + @State) so FlowLayout gets
     // a correct width on the very first layout pass. List rows are self-sizing
@@ -388,6 +409,8 @@ struct CombatantRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 // While dying, the tally takes the HP column's place.
+                // The tap is the row's own gesture on this one readout, so the rest of
+                // the row still opens the detail screen.
                 Group {
                     if combatant.isDying, let saves = combatant.deathSaves {
                         // "skull.fill" is not an SF Symbol, so the dying mark is the
@@ -399,6 +422,9 @@ struct CombatantRow: View {
                         healthRow
                     }
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { onHealthTap?() }
+                .accessibilityAction(named: "Change HP") { onHealthTap?() }
 
                 armorClassRow
             }

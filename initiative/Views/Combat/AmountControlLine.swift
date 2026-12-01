@@ -74,7 +74,7 @@ struct AmountControlLine: View {
     }
 
     /// The number in the box, at least 1.
-    private static func amount(from text: String) -> Int {
+    static func amount(from text: String) -> Int {
         max(1, Int(text) ?? 1)
     }
 }

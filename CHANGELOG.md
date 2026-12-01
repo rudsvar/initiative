@@ -7,6 +7,10 @@ All notable changes to this project are documented here, newest first.
 ### Changed
 
 - Abyssal is the default theme. A theme you have picked stays picked.
+- Quick HP: tap a combatant's heart on the combat screen to open a small sheet
+  with the amount selected and the keyboard up. Type a number, then − for damage
+  or + for heal. The Health card on the detail screen is still there for the rest.
+  Not in player view.
 - The main menu shows the version and build number at the bottom.
 
 ### Fixed

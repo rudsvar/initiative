@@ -318,6 +318,15 @@ line without being measured.
   the glass), a small options sheet, the log behind the round counter, and the
   four buttons in the bottom bar in pairs
 
+**Quick HP**: tapping a combatant's heart (the HP readout, or the death-save
+tally while dying) opens `QuickHPSheet`: just `−`, an amount and `+`, with the
+amount selected and the keyboard up. `−` is damage and `+` is heal; healing past
+max asks the same question as the Health card, and damage to a concentrating
+combatant raises the concentration check once the sheet has closed. Nothing else
+is on it: the Health card on the detail screen has temporary HP, max HP and exact
+values. Not offered in player view, which hides the numbers, or for a combatant
+without HP.
+
 **Bottom bar** (`TurnControlBar`): Previous and Next, two separate circular
 buttons at the ends where the thumbs are.
 - **Previous** (`arrow.uturn.backward`, the undo arrow, since it reverts;

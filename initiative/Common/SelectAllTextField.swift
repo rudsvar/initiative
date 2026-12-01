@@ -10,6 +10,8 @@ struct SelectAllTextField: UIViewRepresentable {
     var font: UIFont = .preferredFont(forTextStyle: .headline)
     var textAlignment: NSTextAlignment = .center
     var keyboardType: UIKeyboardType = .default
+    /// Takes the keyboard as soon as it appears, with its text selected.
+    var focusOnAppear = false
     // UIKit views don't participate in SwiftUI's Theme (a plain UITextField
     // defaults to black text), so the theme color has to be passed in and
     // reapplied in updateUIView explicitly on every re-render — otherwise this
@@ -31,6 +33,9 @@ struct SelectAllTextField: UIViewRepresentable {
         field.adjustsFontSizeToFitWidth = true
         field.minimumFontSize = 13
         field.addTarget(context.coordinator, action: #selector(Coordinator.textChanged), for: .editingChanged)
+        if focusOnAppear {
+            DispatchQueue.main.async { field.becomeFirstResponder() }
+        }
         return field
     }
 
