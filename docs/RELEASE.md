@@ -48,6 +48,10 @@ Status (2026-11-29): in beta. The first public release is being prepared.
 - [x] **Header and search results images.** Left empty on purpose for 1.0.1 (the
   store treats them as optional, and Apple reviews them too). Reconsider with the
   hand-made logo, in a later version.
+- [x] **Mac availability.** Not offered on Apple silicon Macs for 1.0.1, on purpose:
+  the app is built for touch (swipes, tapping a heart, a number pad) and has not
+  been tried on a Mac. Try it there (the phone app running on the Mac) and
+  consider turning it on in a later version.
 - [ ] **Credits.** `README.md` and `NOTICE` carry the SRD 5.2.1 attribution. Check
   that the store description does not claim the content is original where it is
   not.
