@@ -106,4 +106,12 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Appearance"].waitForExistence(timeout: 15))
         try save("9-appearance")
     }
+
+    /// The theme picker with a light theme selected, for a store image with a light page.
+    func test9bAppearanceLight() throws {
+        launch("menu", theme: "parchment")
+        tap(button(containing: "Appearance"))
+        XCTAssertTrue(app.navigationBars["Appearance"].waitForExistence(timeout: 15))
+        try save("9-appearance-light")
+    }
 }
