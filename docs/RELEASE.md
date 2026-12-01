@@ -28,18 +28,23 @@ Status (2026-11-29): in beta. The first public release is being prepared.
   - Keywords (up to 100 characters, comma-separated, no spaces after commas).
   - Category (suggested: Utilities or Reference; check the store guidelines).
   - Copyright line.
-- [ ] **Privacy policy URL.** Required by the store. The app collects nothing, so
+- [x] **Privacy policy URL.** Required by the store. The app collects nothing, so
   the policy says so: no accounts, analytics, advertising or tracking, and all
-  data stays on the device. Host it on a page the owner controls.
-- [ ] **Support URL.** A page or an email contact the owner is happy to publish.
+  data stays on the device. It is `docs/PRIVACY.md`, at
+  `https://github.com/rudsvar/initiative/blob/main/docs/PRIVACY.md`. Change it
+  there first if the app's data use ever changes.
+- [x] **Support URL.** The repo's Issues page,
+  `https://github.com/rudsvar/initiative/issues`, so no email address is published.
 - [ ] **Privacy questionnaire.** Answer "Data Not Collected" if that stays true.
   Recheck it after every feature change that adds network use or storage.
 - [ ] **Age rating questionnaire.** Answer for a fictional combat tracker with no
   real-world violence depicted. Expect the lowest rating.
-- [ ] **Screenshots.** Required sizes for the current largest supported phone and the
-  current smallest one the app supports. Take them on the simulator, with sample
-  encounters loaded. Show the combat screen, the creatures list and one detail
-  screen. Do not show anything personal in the sample data.
+- [ ] **Screenshots.** The store requires at least one set for the medium
+  phone display (6.3-inch, 1206 × 2622 pixels); other sizes are optional and scale from
+  it (checked 2026-12-01). `scripts/screenshots.sh` takes them on a simulator, with
+  the sample fight loaded (see `docs/SETUP.md`). Show the combat screen, the
+  creatures list and one detail screen. Do not show anything personal in the
+  sample data.
 - [ ] **Credits.** `README.md` and `NOTICE` carry the SRD 5.2.1 attribution. Check
   that the store description does not claim the content is original where it is
   not.
