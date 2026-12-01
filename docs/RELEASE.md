@@ -45,6 +45,9 @@ Status (2026-11-29): in beta. The first public release is being prepared.
   the sample fight loaded (see `docs/SETUP.md`). Show the combat screen, the
   creatures list and one detail screen. Do not show anything personal in the
   sample data.
+- [x] **Header and search results images.** Left empty on purpose for 1.0.1 (the
+  store treats them as optional, and Apple reviews them too). Reconsider with the
+  hand-made logo, in a later version.
 - [ ] **Credits.** `README.md` and `NOTICE` carry the SRD 5.2.1 attribution. Check
   that the store description does not claim the content is original where it is
   not.
